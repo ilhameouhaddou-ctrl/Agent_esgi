@@ -4,8 +4,8 @@
 
 | Résultat | Nombre | Part |
 |---|---|---|
-| Bonne page en premier | 15 | 50% |
-| Bonne page entre 2 et 5 | 9 | 30% |
+| Bonne page en premier | 14 | 47% |
+| Bonne page entre 2 et 5 | 10 | 33% |
 | Mauvaises pages | 4 | 13% |
 | Refus à tort | 2 | 7% |
 
@@ -26,7 +26,7 @@ Questions hors sujet bien refusées : 4 sur 10.
 | Quel est le délai de préavis pour quitter mon entreprise ? | Mauvaises pages | guide_de_securisation_des_parcours, p. 5 |
 | Quel budget prévoir pour les livres et les certifications ? | Refus à tort | solutions_de_financement, p. 12 |
 | Combien rapporte le rôle de délégué en points OPEN ? | Bonne page en premier | ppt_de_pre_rentree_5_si_2026_2027, p. 33 |
-| Quels sont les cours électifs proposés ? | Bonne page en premier | ppt_de_pre_rentree_5iabd_26_27, p. 18 |
+| Quels sont les cours électifs proposés ? | Bonne page entre 2 et 5 | reglement_interieur_26_27, p. 4 |
 | À quoi sert Klaro ? | Bonne page en premier | solutions_de_financement, p. 11 |
 | Comment devenir ambassadeur de l'école ? | Bonne page en premier | ppt_de_pre_rentree_5_si_2026_2027, p. 44 |
 | Est-ce que je peux partir étudier à l'étranger ? | Bonne page en premier | ppt_de_pre_rentree_5_si_2026_2027, p. 23 |

@@ -1,8 +1,6 @@
 # Secrets
 .env
-# Documents (cours des professeurs : on ne les republie pas)
-data/docs/*
-!data/docs/.gitkeep
+# Cours des professeurs : on ne les republie pas
 cours_reference/
 evaluation/prototype_cours/
 # Rendus séparément

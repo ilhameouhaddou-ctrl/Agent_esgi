@@ -19,6 +19,7 @@ SECRETS = re.compile(
     r"(?=\S*\d)(\S{4,}?)(?=[\s),;]|$)",
     re.IGNORECASE,
 )
+LIEN_DE_DEPOT = re.compile(r"(document-submission/)\S+")
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,7 @@ def nettoyer(texte: str) -> str:
     texte = EMAIL.sub(_masquer_email, texte)
     texte = MOBILE.sub("[téléphone masqué]", texte)
     texte = SECRETS.sub(r"\1[secret masqué]", texte)
+    texte = LIEN_DE_DEPOT.sub(r"\1[secret masqué]", texte)
     lignes = (re.sub(r"\s+", " ", ligne).strip() for ligne in texte.splitlines())
     return "\n".join(ligne for ligne in lignes if ligne)
 

@@ -12,12 +12,13 @@ pip install -r requirements.txt
 cp .env.example .env    # puis coller sa clé Groq dans LLM_API_KEY
 ```
 
-Convertir les documents de l'école en Markdown, puis lancer le chatbot :
+Les documents de l'école sont déjà dans `data/docs/`. Lancer le chatbot :
 
 ```bash
-python scripts/convertir_en_md.py dossier_de_pdf/
 streamlit run app.py
 ```
+
+Pour ajouter des PDF ou des PowerPoint : `python scripts/convertir_en_md.py dossier/`.
 
 Sans clé d'API, l'application affiche seulement les passages trouvés.
 
