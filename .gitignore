@@ -12,6 +12,9 @@ presentation/
 data/retours.jsonl
 mlruns/
 mlflow.db
+# Réglages générés par Chainlit
+.chainlit/
+.files/
 # Python
 __pycache__/
 *.pyc

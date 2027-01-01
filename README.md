@@ -15,7 +15,8 @@ cp .env.example .env    # puis coller sa clé Groq dans LLM_API_KEY
 Les documents de l'école sont déjà dans `data/docs/`. Lancer le chatbot :
 
 ```bash
-streamlit run app.py
+streamlit run app.py              # interface Streamlit
+chainlit run app_chainlit.py      # ou interface Chainlit
 ```
 
 Pour ajouter des PDF ou des PowerPoint : `python scripts/convertir_en_md.py dossier/`.
@@ -49,7 +50,8 @@ Les résultats sont dans `evaluation/resultats/`.
 | Chemin | Rôle |
 |---|---|
 | `socle.md` | Contexte et règles de réponse du chatbot |
-| `app.py` | Interface de chat |
+| `app.py` | Interface de chat Streamlit |
+| `app_chainlit.py` | Interface de chat Chainlit |
 | `src/agent_esgi/documents.py` | Lecture, nettoyage, découpage |
 | `src/agent_esgi/recherche.py` | Moteurs de recherche et garde-fou |
 | `src/agent_esgi/agent.py` | Enchaînement complet |
