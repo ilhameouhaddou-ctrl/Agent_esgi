@@ -5,6 +5,9 @@ data/docs/*
 !data/docs/.gitkeep
 cours_reference/
 evaluation/prototype_cours/
+# Rendus séparément
+RAPPORT.md
+presentation/
 # Réglages personnels de l'éditeur
 .vscode/
 # Données locales

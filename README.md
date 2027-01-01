@@ -41,7 +41,7 @@ pytest                                # tests du code
 
 Avec `pip install -r requirements-option.txt`, on peut ajouter `--embeddings` (E5 multilingue) et `--mlflow` à `evaluer_recherche.py`.
 
-Les résultats et les échecs sont expliqués dans [RAPPORT.md](RAPPORT.md).
+Les résultats sont dans `evaluation/resultats/`.
 
 ## Organisation
 

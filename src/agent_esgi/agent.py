@@ -10,7 +10,7 @@ from . import documents as doc
 from . import recherche as rech
 from .llm import LLM, Message
 
-# Choisi sur le jeu dev : voir RAPPORT.md, partie « Savoir dire non ».
+# Choisi sur le jeu dev : au plus 1 bonne question refusée sur 20.
 SEUIL_COUVERTURE = 0.40
 NB_PASSAGES = 5
 REFUS = "Je ne trouve pas cette information dans les documents."
