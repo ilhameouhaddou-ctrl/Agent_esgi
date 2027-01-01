@@ -3,6 +3,8 @@
 Les réglages se choisissent sur `dev` ; `test` sert seulement à la mesure finale.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -23,7 +25,11 @@ def simplifier(texte: str) -> str:
 
 
 def est_bon(chunk: doc.Chunk, cas: dict) -> bool:
-    return chunk.source == cas["source"] and simplifier(cas["preuve"]) in simplifier(chunk.texte)
+    """Un passage est bon s'il contient l'un des extraits qui donnent la réponse."""
+    texte = simplifier(chunk.texte)
+    return any(
+        chunk.source == p["source"] and simplifier(p["extrait"]) in texte for p in cas["preuves"]
+    )
 
 
 def rang(moteur: rech.Moteur, cas: dict) -> int | None:

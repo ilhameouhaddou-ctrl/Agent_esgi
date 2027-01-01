@@ -1,5 +1,7 @@
 """Accès au LLM par une API compatible OpenAI."""
 
+from __future__ import annotations
+
 import os
 from typing import Protocol
 
@@ -14,11 +16,14 @@ class LLMApi:
     def __init__(self, cle: str, modele: str, url: str | None = None):
         from openai import OpenAI
 
-        self._client = OpenAI(api_key=cle, base_url=url or None, timeout=60)
+        self._client = OpenAI(api_key=cle, base_url=url or None, timeout=60, max_retries=5)
         self._modele = modele
 
     def repondre(self, messages: list[Message]) -> str:
-        reponse = self._client.chat.completions.create(model=self._modele, messages=messages)
+        # Température 0 : la même question doit donner la même réponse.
+        reponse = self._client.chat.completions.create(
+            model=self._modele, messages=messages, temperature=0
+        )
         return (reponse.choices[0].message.content or "").strip()
 
 

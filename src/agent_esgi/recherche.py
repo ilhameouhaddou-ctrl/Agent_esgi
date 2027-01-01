@@ -17,44 +17,46 @@ from .documents import Chunk
 
 _STEMMER = snowballstemmer.stemmer("french")
 MOTS_VIDES = frozenset(
-    """a ai au aux avec c ce ces cet cette comment d dans de des donc du elle en entre est et
+    """ai combien dois doit es etes ont suis veux veut
+    a au aux avec c ce ces cet cette comment d dans de des donc du elle en entre est et
     etre eu faire fait faut il ils j je l la le les leur lors m ma mais me mes mon n ne nous on
     ou par pas peut plus pour pourquoi qu quand que quel quelle quelles quels qui quoi s sa se
     sert ses si son sont sur t te tu un une utilise utiliser vous y
     an and are be by can do does for how in is it of or the this to what when which with""".split()
 )
 
-# Le corpus mélange français et anglais : on ajoute les équivalents techniques.
+# Les étudiants et les documents de l'école n'emploient pas les mêmes mots.
 GLOSSAIRE = {
-    "decoupage": "chunking chunk",
-    "decouper": "chunking chunk",
-    "morceau": "chunk",
-    "vectorielle": "vector",
-    "base de donnees": "database",
-    "voisin": "neighbor",
-    "recherche": "search retrieval",
-    "mot-cle": "keyword",
-    "mots-cles": "keyword",
-    "classement": "ranking rank",
-    "reclasser": "re-ranking rerank",
-    "evaluer": "evaluation metric evaluate",
-    "mesurer": "metric measure",
-    "apprentissage par transfert": "transfer learning",
-    "entrainer": "training train",
-    "exemple": "example shot",
-    "raisonnement": "reasoning",
-    "outil": "tool",
-    "risque": "risk danger",
-    "securite": "security safety",
-    "donnees personnelles": "personal data",
-    "requete": "query",
-    "couche": "layer",
-    "perte": "loss",
-    "reponse": "answer response",
-    "modele de langue": "language model",
-    "entite nommee": "named-entity",
-    "entites nommees": "named-entity",
-    "surveiller": "monitoring",
+    "etudiant": "apprenant",
+    "eleve": "apprenant",
+    "prof": "intervenant",
+    "professeur": "intervenant",
+    "matiere": "unite valeur UV",
+    "examen": "partiel epreuve",
+    "partiel": "examen epreuve",
+    "tricher": "fraude",
+    "triche": "fraude",
+    "rater": "absence",
+    "rate": "absence",
+    "malade": "maladie medical absence",
+    "vire": "exclusion exclu",
+    "renvoye": "exclusion exclu",
+    "redoubler": "redoublement",
+    "justifier": "justificatif",
+    "chatgpt": "IA generative",
+    "nlp": "traitement automatique langues naturelles",
+    "handicape": "handicap amenagement",
+    "classe": "salle",
+    "manger": "repas nourriture dejeuner",
+    "stage": "entreprise",
+    "boulot": "entreprise",
+    "rompre": "rupture",
+    "fumer": "tabac",
+    "cybersecurite": "security",
+    "journee": "day",
+    "bourse": "aide financement",
+    "argent": "aide financement bourse",
+    "vacances": "conges",
 }
 
 
@@ -74,12 +76,12 @@ def tokeniser(texte: str) -> list[str]:
 
 
 def elargir(question: str) -> str:
-    """Ajoute à la question les traductions anglaises du glossaire."""
+    """Ajoute à la question les mots équivalents du glossaire."""
     normalisee = sans_accents(question)
     ajouts = [
-        anglais
-        for francais, anglais in GLOSSAIRE.items()
-        if re.search(rf"\b{re.escape(francais)}s?\b", normalisee)
+        equivalents
+        for mot, equivalents in GLOSSAIRE.items()
+        if re.search(rf"\b{re.escape(mot)}s?\b", normalisee)
     ]
     return " ".join([question, *ajouts])
 
@@ -200,17 +202,18 @@ class DetecteurHorsSujet:
         return float(np.log(1 + self._n / (1 + self._frequences.get(mot, 0))))
 
     def couverture(self, question: str, resultats: list[Resultat]) -> float:
-        mots = set(tokeniser(question))
-        if not mots or not resultats:
+        # Chaque mot de la question est accepté s'il est présent, lui ou un équivalent.
+        racines = {
+            tokeniser(mot)[0]: set(tokeniser(elargir(mot)))
+            for mot in re.findall(r"[a-z0-9]+", sans_accents(question))
+            if tokeniser(mot)
+        }
+        if not racines or not resultats:
             return 0.0
-        total = sum(self._idf(m) for m in mots)
+        total = sum(self._idf(racine) for racine in racines)
 
         def part(resultat: Resultat) -> float:
             presents = set(tokeniser(f"{resultat.chunk.source} {resultat.chunk.texte}"))
-            traduits = {
-                m for m in mots - presents
-                if presents & (set(tokeniser(elargir(m))) - {m})
-            }
-            return sum(self._idf(m) for m in (mots & presents) | traduits) / total
+            return sum(self._idf(r) for r, mots in racines.items() if mots & presents) / total
 
         return max(part(r) for r in resultats)

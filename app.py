@@ -7,6 +7,7 @@ from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
+from openai import RateLimitError
 
 RACINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(RACINE / "src"))
@@ -62,6 +63,8 @@ if question := st.chat_input("Ta question"):
     historique = [{"role": m["role"], "content": m["content"]} for m in messages]
     try:
         reponse = agent.repondre(question, historique)
+    except RateLimitError:
+        st.error("Limite de l'API atteinte. Attends une minute, puis réessaie.")
     except Exception as erreur:  # réseau, quota ou clé refusée : on garde le chat ouvert
         st.error(f"L'API du LLM n'a pas répondu ({type(erreur).__name__}). Réessaie.")
     else:

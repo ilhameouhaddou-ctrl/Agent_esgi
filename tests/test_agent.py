@@ -1,6 +1,6 @@
 import pytest
 
-from agent_esgi.agent import REFUS, Agent
+from agent_esgi.agent import REFUS, SOCLE, Agent
 from agent_esgi.documents import Chunk
 from agent_esgi.recherche import MoteurBM25, chercher, elargir
 
@@ -27,8 +27,8 @@ def test_bm25_ignore_les_accents_et_le_pluriel():
     assert resultats[0].chunk.source == "stage"
 
 
-def test_le_glossaire_relie_le_francais_a_l_anglais():
-    assert "chunking" in elargir("À quoi sert le découpage ?")
+def test_le_glossaire_relie_les_mots_des_etudiants_a_ceux_de_l_ecole():
+    assert "fraude" in elargir("Et si je triche ?")
 
 
 def test_reponse_avec_sources():
@@ -59,3 +59,22 @@ def test_question_de_suivi_reformulee():
 def test_sans_document():
     with pytest.raises(ValueError):
         Agent([])
+
+
+def test_le_garde_fou_connait_les_mots_des_etudiants():
+    chunks = [*CHUNKS, Chunk("reglement", 5, "Toute fraude est sanctionnée.")]
+    assert not Agent(chunks).repondre("Et si je triche ?").refus
+
+
+def test_citations_remises_au_format_simple():
+    llm = FauxLLM("Elle ouvre à 8 heures【1†L1-L2】.")
+    reponse = Agent(CHUNKS, llm).repondre("À quelle heure ouvre la bibliothèque ?")
+    assert reponse.texte == "Elle ouvre à 8 heures [1]."
+
+
+def test_le_socle_est_envoye_et_contient_la_phrase_de_refus():
+    llm = FauxLLM("Elle ouvre à 8 heures [1].")
+    Agent(CHUNKS, llm).repondre("À quelle heure ouvre la bibliothèque ?")
+    socle = SOCLE.read_text(encoding="utf-8")
+    assert llm.appels[0][0] == {"role": "system", "content": socle}
+    assert REFUS in socle

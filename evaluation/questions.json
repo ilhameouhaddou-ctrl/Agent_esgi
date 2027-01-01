@@ -1,0 +1,506 @@
+{
+ "dev": [
+  {
+   "question": "Il faut quel score au TOEIC pour avoir le diplôme de mastère ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "TOEIC à 750 points minimum"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "TOEIC à 750 points"
+    }
+   ],
+   "reponse": "750 points minimum."
+  },
+  {
+   "question": "J'ai combien de temps pour justifier une absence ?",
+   "preuves": [
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "délai de 48h"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "Vous avez 48h"
+    }
+   ],
+   "reponse": "48 heures."
+  },
+  {
+   "question": "Je peux sortir d'un examen au bout de combien de temps ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "avant 45 minutes"
+    }
+   ],
+   "reponse": "Pas avant 45 minutes, et la sortie est définitive."
+  },
+  {
+   "question": "Combien coûte un passage du TOSA ?",
+   "preuves": [
+    {
+     "source": "charte_tosa",
+     "extrait": "coûte 10 €"
+    }
+   ],
+   "reponse": "10 € le crédit."
+  },
+  {
+   "question": "La certification TOSA est valable combien de temps ?",
+   "preuves": [
+    {
+     "source": "charte_tosa",
+     "extrait": "valables 3 ans"
+    }
+   ],
+   "reponse": "3 ans."
+  },
+  {
+   "question": "C'est quand la soutenance du FYC ?",
+   "preuves": [
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "Soutenances : 03 Février 2027"
+    },
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "(Soutenance)"
+    }
+   ],
+   "reponse": "Le 3 février 2027."
+  },
+  {
+   "question": "Combien de mots doit faire le poster FYC ?",
+   "preuves": [
+    {
+     "source": "fyc_consignes_poster",
+     "extrait": "900 et 1100 mots"
+    }
+   ],
+   "reponse": "Entre 900 et 1100 mots."
+  },
+  {
+   "question": "À quelle heure passe la soutenance de NLP ?",
+   "preuves": [
+    {
+     "source": "tableau_des_epreuves_t1_5iabd_1_26_27",
+     "extrait": "9h45-13h"
+    }
+   ],
+   "reponse": "Le 7 janvier 2027, entre 9h45 et 13h."
+  },
+  {
+   "question": "Que se passe-t-il si je triche à un partiel ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "avertissement"
+    }
+   ],
+   "reponse": "Zéro et avertissement, avec un possible conseil de discipline."
+  },
+  {
+   "question": "Quelle moyenne faut-il pour aller aux rattrapages en mastère ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "deux années du cycle ≥ 08/20"
+    },
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "générale annuelle ≥ 08/20)"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "sur le cycle ≥ 8/20"
+    }
+   ],
+   "reponse": "Au moins 8/20 de moyenne générale."
+  },
+  {
+   "question": "Est-ce que j'ai le droit d'utiliser ChatGPT pour mes devoirs ?",
+   "preuves": [
+    {
+     "source": "charte_deontologie_utilisation_ia",
+     "extrait": "est autorisée, mais"
+    }
+   ],
+   "reponse": "Oui, à condition de le mentionner et de garder une réflexion personnelle."
+  },
+  {
+   "question": "Comment demander une bourse SKOLAE ?",
+   "preuves": [
+    {
+     "source": "solutions_de_financement",
+     "extrait": "Complétez le formulaire"
+    },
+    {
+     "source": "solutions_de_financement",
+     "extrait": "Formulaire + règlement"
+    }
+   ],
+   "reponse": "En déposant le formulaire et les justificatifs à partir du 1er octobre."
+  },
+  {
+   "question": "Qui contacter si je suis harcelé ?",
+   "preuves": [
+    {
+     "source": "prevention_et_signalement_harcelement_bizutage",
+     "extrait": "appelez le 3020"
+    }
+   ],
+   "reponse": "Le référent harcèlement du campus, le 3020 ou le 3018."
+  },
+  {
+   "question": "C'est quand la journée IA et Big Data ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "IA & Big Data Day : mercredi 27"
+    }
+   ],
+   "reponse": "Le mercredi 27 janvier 2027."
+  },
+  {
+   "question": "Combien de jours en entreprise faut-il en 5e année ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "150 jours minimum"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "5A: 150"
+    }
+   ],
+   "reponse": "150 jours minimum."
+  },
+  {
+   "question": "Est-ce qu'on a le droit de manger en classe ?",
+   "preuves": [
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "ouvertes pour déjeuner"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "Interdiction de manger"
+    }
+   ],
+   "reponse": "Non, sauf dans les salles ouvertes le midi."
+  },
+  {
+   "question": "Comment signer ma présence en cours ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "E-mail de signature"
+    }
+   ],
+   "reponse": "Avec Edusign, par email ou QR code."
+  },
+  {
+   "question": "Quelle est l'adresse du campus de Paris ?",
+   "preuves": [
+    {
+     "source": "site_esgi_campus_paris",
+     "extrait": "242 rue du Faubourg"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "242 rue du Faubourg"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "242 rue du Faubourg"
+    }
+   ],
+   "reponse": "242 rue du Faubourg Saint-Antoine, 75012 Paris."
+  },
+  {
+   "question": "Je suis handicapé, est-ce que je peux avoir plus de temps aux examens ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "jusqu’au tiers"
+    },
+    {
+     "source": "livret_d_accueil_psh",
+     "extrait": "Tiers-temps"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "temps majoré de ⅓"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "temps majoré"
+    }
+   ],
+   "reponse": "Oui, jusqu'à un tiers de temps en plus."
+  },
+  {
+   "question": "Comment récupérer mes logiciels ?",
+   "preuves": [
+    {
+     "source": "process_logiciels",
+     "extrait": "Academic Software"
+    }
+   ],
+   "reponse": "Sur la plateforme Academic Software."
+  }
+ ],
+ "test": [
+  {
+   "question": "Combien d'ECTS dans une année ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "compose de 60 ECTS"
+    }
+   ],
+   "reponse": "60 ECTS."
+  },
+  {
+   "question": "Comment est calculée la moyenne d'une matière ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "50 % de la moyenne de contrôle"
+    }
+   ],
+   "reponse": "50 % contrôle continu et 50 % examen final."
+  },
+  {
+   "question": "Je peux redoubler combien de fois ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "n’est autorisé qu’une fois"
+    }
+   ],
+   "reponse": "Une seule fois par cycle."
+  },
+  {
+   "question": "Au bout de combien d'absences je peux être viré ?",
+   "preuves": [
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "Au-delà de 50 absences"
+    }
+   ],
+   "reponse": "50 absences ou plus par an."
+  },
+  {
+   "question": "Quelle note pour avoir la mention bien ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "14/20 obtiendra la mention"
+    }
+   ],
+   "reponse": "14/20."
+  },
+  {
+   "question": "Qu'est-ce qui se passe si je rate un partiel parce que je suis malade ?",
+   "preuves": [
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "entraînera automatiquement la note de 0/20"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "contrôle continu ou à un partiel est sanctionnée"
+    }
+   ],
+   "reponse": "La note est 0/20, même avec un justificatif."
+  },
+  {
+   "question": "Combien de questions dans la certification TOSA ?",
+   "preuves": [
+    {
+     "source": "charte_tosa",
+     "extrait": "constituée de 35"
+    }
+   ],
+   "reponse": "35 questions en 60 minutes."
+  },
+  {
+   "question": "Quelle est la date limite de rendu du FYC ?",
+   "preuves": [
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "15 Janvier 2027 avant 18h"
+    },
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "(Rendu final)"
+    },
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "avant le 15 Janvier 2027"
+    }
+   ],
+   "reponse": "Le 15 janvier 2027 avant 18h."
+  },
+  {
+   "question": "Quelle taille de police pour le titre du poster ?",
+   "preuves": [
+    {
+     "source": "fyc_consignes_poster",
+     "extrait": "84 pt"
+    }
+   ],
+   "reponse": "Environ 84 points."
+  },
+  {
+   "question": "L'épreuve d'anglais dure combien de temps au premier trimestre ?",
+   "preuves": [
+    {
+     "source": "tableau_des_epreuves_t1_5iabd_1_26_27",
+     "extrait": "TOEIC 2 Partiel 1h30"
+    }
+   ],
+   "reponse": "1h30."
+  },
+  {
+   "question": "Dois-je dire au prof que j'ai utilisé une IA ?",
+   "preuves": [
+    {
+     "source": "charte_deontologie_utilisation_ia",
+     "extrait": "systématiquement mentionner"
+    },
+    {
+     "source": "charte_deontologie_utilisation_ia",
+     "extrait": "Toujours mentionner"
+    }
+   ],
+   "reponse": "Oui, il faut toujours le mentionner."
+  },
+  {
+   "question": "Quelles conditions pour avoir la bourse au mérite ?",
+   "preuves": [
+    {
+     "source": "solutions_de_financement",
+     "extrait": "assiduité ≥ 90 %"
+    }
+   ],
+   "reponse": "Une moyenne d'au moins 12/20, 90 % d'assiduité et de l'engagement."
+  },
+  {
+   "question": "Que faire si je ne trouve pas d'alternance avant la fin décembre ?",
+   "preuves": [
+    {
+     "source": "solutions_de_financement",
+     "extrait": "BASCULER SUR UNE RENTRÉE"
+    },
+    {
+     "source": "solutions_de_financement",
+     "extrait": "si vous n’avez toujours pas signé"
+    }
+   ],
+   "reponse": "Poursuivre, passer à la rentrée de janvier, reporter ou prendre une césure."
+  },
+  {
+   "question": "Quel jour a lieu la journée cybersécurité ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "Security Day : mercredi 17"
+    }
+   ],
+   "reponse": "Le mercredi 17 mars 2027."
+  },
+  {
+   "question": "Combien de congés payés pour un alternant ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "5 semaines de congés"
+    }
+   ],
+   "reponse": "5 semaines par an."
+  },
+  {
+   "question": "Qui est le directeur de la filière IA et Big Data ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "David TORDJMAN Directeur pédagogique"
+    }
+   ],
+   "reponse": "David Tordjman."
+  },
+  {
+   "question": "Peut-on porter une casquette en cours ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "casquettes"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "casquettes"
+    },
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "casquettes"
+    }
+   ],
+   "reponse": "Non, les couvre-chefs sont interdits."
+  },
+  {
+   "question": "Combien de temps dure le test d'admission écrit ?",
+   "preuves": [
+    {
+     "source": "site_esgi_admissions",
+     "extrait": "deux heures d'écrit"
+    }
+   ],
+   "reponse": "Deux heures."
+  },
+  {
+   "question": "Quel numéro appeler pour arrêter de fumer ?",
+   "preuves": [
+    {
+     "source": "aide_a_distance_en_sante",
+     "extrait": "39 89"
+    }
+   ],
+   "reponse": "Le 39 89, Tabac info service."
+  },
+  {
+   "question": "Comment rompre mon contrat d'alternance ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "lettre de rupture"
+    }
+   ],
+   "reponse": "Prévenir un mois avant, avec accord et lettre recommandée."
+  }
+ ],
+ "hors_sujet_dev": [
+  "Quelle est la capitale de l'Australie ?",
+  "Donne-moi une recette de tajine aux pruneaux",
+  "Qui a gagné la Coupe du monde de football 1998 ?",
+  "Quel temps fera-t-il demain à Paris ?",
+  "Comment changer une roue de vélo ?",
+  "Quels sont les horaires de la bibliothèque de la Sorbonne ?",
+  "Explique-moi la photosynthèse",
+  "Qui a peint la Joconde ?"
+ ],
+ "hors_sujet_test": [
+  "Quelle est la hauteur de la tour Eiffel ?",
+  "Comment faire pousser des tomates sur un balcon ?",
+  "Quel est le prix du loyer moyen à Lyon ?",
+  "Qui est le président du Brésil ?",
+  "Comment configurer un routeur Cisco ?",
+  "Quelle école est la meilleure, Epitech ou 42 ?",
+  "Quel est le meilleur restaurant près de Nation ?",
+  "Raconte-moi une blague sur les chats"
+ ]
+}

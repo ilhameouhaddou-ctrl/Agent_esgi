@@ -1,0 +1,31 @@
+{
+ "dev": {
+  "refusees_a_tort": [
+   "Que fait un assistant virtuel avec une phrase de l'utilisateur ?"
+  ],
+  "acceptees_a_tort": [
+   "Quelle est la capitale de l'Australie ?",
+   "Donne-moi une recette de tajine aux pruneaux",
+   "Quel temps fera-t-il demain à Paris ?",
+   "Comment changer une roue de vélo ?",
+   "Explique-moi la photosynthèse"
+  ],
+  "nb_utiles": 20,
+  "nb_hors_sujet": 8
+ },
+ "test": {
+  "refusees_a_tort": [
+   "Pourquoi mélanger l'ordre des réponses proposées au LLM ?",
+   "Quand faut-il faire une requête SQL plutôt qu'une recherche documentaire ?",
+   "Que corrige la recherche floue ?"
+  ],
+  "acceptees_a_tort": [
+   "Quelle est la hauteur de la tour Eiffel ?",
+   "Comment faire pousser des tomates sur un balcon ?",
+   "Combien coûte un abonnement de salle de sport ?",
+   "Raconte-moi une blague sur les chats"
+  ],
+  "nb_utiles": 20,
+  "nb_hors_sujet": 8
+ }
+}

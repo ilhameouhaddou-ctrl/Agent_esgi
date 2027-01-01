@@ -6,10 +6,19 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pypdfium2
+from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE_TYPE
 
-EXTENSIONS = {".pdf", ".txt", ".md"}
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-TELEPHONE = re.compile(r"(?<!\d)(?:\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}(?!\d)")
+EXTENSIONS = {".pdf", ".pptx", ".txt", ".md"}
+MARQUEUR_PAGE = "## Page"
+EMAIL = re.compile(r"([\w.+-]+)@[\w-]+(?:\.[\w-]+)+")
+EMAILS_DE_SERVICE = ("admission", "accueil", "contact", "handicap", "info", "support", "bourse")
+MOBILE = re.compile(r"(?<!\d)(?:\+33\s?|0)[67](?:[\s.-]?\d{2}){4}(?!\d)")
+SECRETS = re.compile(
+    r"((?:mot de passe|code porte|code d'accès)(?:\s+suivant)?\s*:?\s*)"
+    r"(?=\S*\d)(\S{4,}?)(?=[\s),;]|$)",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -30,32 +39,74 @@ class Chunk:
         return f"{self.source}, p. {self.page}"
 
 
+def _masquer_email(trouve: re.Match) -> str:
+    """Garde les adresses de service (admissions@…), masque celles des personnes."""
+    if any(mot in trouve[1].lower() for mot in EMAILS_DE_SERVICE):
+        return trouve[0]
+    return "[email masqué]"
+
+
 def nettoyer(texte: str) -> str:
-    """Répare les coupures de mots du PDF et masque emails et téléphones."""
+    """Répare les coupures de mots du PDF et masque ce qui est personnel ou secret."""
     texte = re.sub(r"[\ufffe\uffff\u00ad]\s*", "", texte)
     texte = texte.replace("␣", " ")
     texte = re.sub(r"(?:\. ){5,}", "", texte)
     texte = re.sub(r"\n?\s*\d+ / \d+\s*$", "", texte)
-    texte = EMAIL.sub("[email masqué]", texte)
-    texte = TELEPHONE.sub("[téléphone masqué]", texte)
+    texte = EMAIL.sub(_masquer_email, texte)
+    texte = MOBILE.sub("[téléphone masqué]", texte)
+    texte = SECRETS.sub(r"\1[secret masqué]", texte)
     lignes = (re.sub(r"\s+", " ", ligne).strip() for ligne in texte.splitlines())
     return "\n".join(ligne for ligne in lignes if ligne)
 
 
+def _lire_pdf(chemin: Path) -> list[str]:
+    pdf = pypdfium2.PdfDocument(chemin)
+    try:
+        return [page.get_textpage().get_text_range() for page in pdf]
+    finally:
+        pdf.close()
+
+
+def _textes_de_forme(forme) -> list[str]:
+    if forme.shape_type == MSO_SHAPE_TYPE.GROUP:
+        return [texte for enfant in forme.shapes for texte in _textes_de_forme(enfant)]
+    if forme.has_text_frame:
+        return [forme.text_frame.text]
+    if getattr(forme, "has_table", False):
+        return [" | ".join(c.text for c in ligne.cells) for ligne in forme.table.rows]
+    return []
+
+
+def _lire_pptx(chemin: Path) -> list[str]:
+    return [
+        "\n".join(t for forme in slide.shapes for t in _textes_de_forme(forme))
+        for slide in Presentation(str(chemin)).slides
+    ]
+
+
+def _lire_texte(chemin: Path) -> list[tuple[int, str]]:
+    """Retrouve les numéros de page écrits par `convertir_en_md.py`."""
+    contenu = chemin.read_text(encoding="utf-8")
+    morceaux = re.split(rf"^{MARQUEUR_PAGE} (\d+)$", contenu, flags=re.MULTILINE)
+    if len(morceaux) == 1:
+        return [(1, contenu)]
+    return [(int(n), texte) for n, texte in zip(morceaux[1::2], morceaux[2::2])]
+
+
 def lire_document(chemin: Path) -> list[Page]:
-    if chemin.suffix.lower() == ".pdf":
-        pdf = pypdfium2.PdfDocument(chemin)
-        try:
-            textes = [page.get_textpage().get_text_range() for page in pdf]
-        finally:
-            pdf.close()
+    suffixe = chemin.suffix.lower()
+    if suffixe == ".pdf":
+        textes = list(enumerate(_lire_pdf(chemin), start=1))
+    elif suffixe == ".pptx":
+        textes = list(enumerate(_lire_pptx(chemin), start=1))
     else:
-        textes = [chemin.read_text(encoding="utf-8")]
-    pages = (Page(chemin.stem, i, nettoyer(t)) for i, t in enumerate(textes, start=1))
+        textes = _lire_texte(chemin)
+    pages = (Page(chemin.stem, numero, nettoyer(texte)) for numero, texte in textes)
     return [page for page in pages if page.texte]
 
 
 def lire_dossier(dossier: Path) -> list[Page]:
+    dossier.mkdir(parents=True, exist_ok=True)
     fichiers = sorted(f for f in dossier.iterdir() if f.suffix.lower() in EXTENSIONS)
     return [page for fichier in fichiers for page in lire_document(fichier)]
 

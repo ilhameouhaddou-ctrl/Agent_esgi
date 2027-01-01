@@ -1,0 +1,396 @@
+{
+ "questions": [
+  {
+   "question": "Quelle note faut-il pour valider un bloc de compétences ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "bloc est ≥ à 10/20"
+    },
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "bloc de compétences à 10/20"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "bloc est ≥ 10/20"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "bloc est ≥ 10/20"
+    }
+   ],
+   "reponse": "10/20."
+  },
+  {
+   "question": "Est-ce que je peux utiliser mon téléphone comme calculatrice ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "ne peut faire office de calculatrice"
+    }
+   ],
+   "reponse": "Non."
+  },
+  {
+   "question": "Le retard est-il accepté aux partiels ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "aucun retard"
+    }
+   ],
+   "reponse": "Non, la note est de 0/20."
+  },
+  {
+   "question": "Quels sont les horaires d'ouverture de l'école ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "ouvert tous les jours de 8h00"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "8h00 - 20h45"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "8h00 - 20h45"
+    }
+   ],
+   "reponse": "8h à 18h selon le règlement, 8h à 20h45 selon la présentation."
+  },
+  {
+   "question": "C'est quoi la CVEC ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "s’acquitter de la CVEC"
+    }
+   ],
+   "reponse": "Une contribution annuelle obligatoire payée au CROUS."
+  },
+  {
+   "question": "Comment est notée la soutenance FYC ?",
+   "preuves": [
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "La soutenance (20%)"
+    }
+   ],
+   "reponse": "20 % de la note, avec 40 % pour le suivi et 40 % pour le projet."
+  },
+  {
+   "question": "Le plan du FYC peut-il être généré par une IA ?",
+   "preuves": [
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "agent IA interdits"
+    }
+   ],
+   "reponse": "Non."
+  },
+  {
+   "question": "On est combien dans un groupe FYC ?",
+   "preuves": [
+    {
+     "source": "fyc_presentation_consignes",
+     "extrait": "Groupe de 4"
+    }
+   ],
+   "reponse": "4 étudiants."
+  },
+  {
+   "question": "Quel est le délai de préavis pour quitter mon entreprise ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "délai de prévenance de 1 mois"
+    }
+   ],
+   "reponse": "1 mois."
+  },
+  {
+   "question": "Quel budget prévoir pour les livres et les certifications ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "environ 300 €"
+    }
+   ],
+   "reponse": "Environ 300 € par an."
+  },
+  {
+   "question": "Combien rapporte le rôle de délégué en points OPEN ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "3 points OPEN"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "3 points OPEN"
+    }
+   ],
+   "reponse": "3 points par trimestre."
+  },
+  {
+   "question": "Quels sont les cours électifs proposés ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "Jumeau numérique"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "Jumeau numérique"
+    }
+   ],
+   "reponse": "Quantique, brevets, jumeau numérique, IA en santé, souveraineté numérique."
+  },
+  {
+   "question": "À quoi sert Klaro ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "ACCÉDER À KLARO"
+    },
+    {
+     "source": "solutions_de_financement",
+     "extrait": "Accès gratuit à +2 500"
+    },
+    {
+     "source": "solutions_de_financement",
+     "extrait": "IDENTIFIEZ"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "Simulations"
+    },
+    {
+     "source": "solutions_de_financement",
+     "extrait": "Simulations"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "ACCÉDER À KLARO"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "Simulations"
+    }
+   ],
+   "reponse": "À trouver des aides financières."
+  },
+  {
+   "question": "Comment devenir ambassadeur de l'école ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "Rejoignez le programme Ambassadeurs"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "Rejoignez le programme Ambassadeurs"
+    }
+   ],
+   "reponse": "En participant à au moins 2 actions par trimestre."
+  },
+  {
+   "question": "Est-ce que je peux partir étudier à l'étranger ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "partir un semestre ou une année"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "partir un semestre ou une année"
+    }
+   ],
+   "reponse": "Oui, en 3e et 5e année."
+  },
+  {
+   "question": "Combien d'associations étudiantes y a-t-il ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "70 ASSOCIATIONS"
+    },
+    {
+     "source": "ppt_de_pre_rentree_5_si_2026_2027",
+     "extrait": "70 ASSOCIATIONS"
+    }
+   ],
+   "reponse": "Plus de 70."
+  },
+  {
+   "question": "Quand ont lieu les rattrapages ?",
+   "preuves": [
+    {
+     "source": "ppt_de_pre_rentree_5iabd_26_27",
+     "extrait": "Rattrapages Semaine du 11"
+    }
+   ],
+   "reponse": "Les samedis des semaines du 11 et du 18 octobre 2027."
+  },
+  {
+   "question": "Le TOEIC est valable combien d'années ?",
+   "preuves": [
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "valides pendant 2 ans"
+    }
+   ],
+   "reponse": "2 ans."
+  },
+  {
+   "question": "Quels documents pour le dossier de bourse ?",
+   "preuves": [
+    {
+     "source": "solutions_de_financement",
+     "extrait": "avis d’imposition"
+    }
+   ],
+   "reponse": "Relevés de notes, avis d'imposition, lettre de motivation, CV."
+  },
+  {
+   "question": "Quelle plateforme pour préparer le TOEIC en ligne ?",
+   "preuves": [
+    {
+     "source": "presentations_e_learning_5esgi_ro",
+     "extrait": "Plateforme de préparation en ligne"
+    },
+    {
+     "source": "presentations_e_learning_5esgi_ro",
+     "extrait": "Préparation au TOEIC"
+    }
+   ],
+   "reponse": "Global Exam."
+  },
+  {
+   "question": "Quel jour passe la soutenance Big Data ?",
+   "preuves": [
+    {
+     "source": "tableau_des_epreuves_t1_5iabd_1_26_27",
+     "extrait": "14h-17h"
+    }
+   ],
+   "reponse": "Le 7 janvier 2027, entre 14h et 17h."
+  },
+  {
+   "question": "Quand était la pré-rentrée des 5IABD ?",
+   "preuves": [
+    {
+     "source": "dates_de_pre_rentrees_2026_2027",
+     "extrait": "5 IABD 03/09/2026"
+    }
+   ],
+   "reponse": "Le 3 septembre 2026 à 11h."
+  },
+  {
+   "question": "Puis-je fumer une cigarette électronique dans l'école ?",
+   "preuves": [
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "cigarette électronique"
+    },
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "électronique) ainsi"
+    }
+   ],
+   "reponse": "Non."
+  },
+  {
+   "question": "Je peux prêter ma carte étudiante ?",
+   "preuves": [
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "ne peut être prêtée"
+    }
+   ],
+   "reponse": "Non, elle est personnelle."
+  },
+  {
+   "question": "Que faire si je perds mon ordinateur à l'école ?",
+   "preuves": [
+    {
+     "source": "reglement_interieur_26_27",
+     "extrait": "en cas de vol, perte"
+    }
+   ],
+   "reponse": "L'école n'est pas responsable des pertes."
+  },
+  {
+   "question": "Combien de personnes sont des femmes en IA et Big Data ?",
+   "preuves": [
+    {
+     "source": "repartition_etudiants_h_f",
+     "extrait": "Intelligence artificielle et Big Data"
+    }
+   ],
+   "reponse": "31 %."
+  },
+  {
+   "question": "Qu'est-ce que la RQTH ?",
+   "preuves": [
+    {
+     "source": "livret_d_accueil_psh",
+     "extrait": "RQTH"
+    }
+   ],
+   "reponse": "La reconnaissance de la qualité de travailleur handicapé."
+  },
+  {
+   "question": "Comment s'inscrire au TOSA ?",
+   "preuves": [
+    {
+     "source": "charte_tosa",
+     "extrait": "via votre MyGES"
+    }
+   ],
+   "reponse": "Sur MyGES, rubrique Scolarité puis TOSA."
+  },
+  {
+   "question": "Quelles sont les étapes pour entrer à l'ESGI ?",
+   "preuves": [
+    {
+     "source": "site_esgi_admissions",
+     "extrait": "quatre étapes"
+    }
+   ],
+   "reponse": "Candidature, dossier, test, inscription."
+  },
+  {
+   "question": "Le stage est-il obligatoire en Bachelor initial ?",
+   "preuves": [
+    {
+     "source": "site_esgi_bachelor",
+     "extrait": "stage obligatoire"
+    },
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "CYCLE BACHELOR : 210"
+    },
+    {
+     "source": "reglement_pedagogique_26_27",
+     "extrait": "60 jours minimum"
+    }
+   ],
+   "reponse": "Oui, de 1 à 4 mois."
+  }
+ ],
+ "hors_sujet": [
+  "Comment installer Windows 11 ?",
+  "Quel est le salaire du directeur de l'ESGI ?",
+  "Qui a écrit Les Misérables ?",
+  "Combien font 17 fois 23 ?",
+  "Quel film regarder ce soir ?",
+  "Quel est le cours du bitcoin ?",
+  "Comment soigner une entorse ?",
+  "Quels sont les horaires du métro ligne 9 ?",
+  "Traduis bonjour en japonais",
+  "Quelle est la population de la Chine ?"
+ ]
+}

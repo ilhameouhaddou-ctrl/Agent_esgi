@@ -1,0 +1,18 @@
+# Secrets
+.env
+# Documents (cours des professeurs : on ne les republie pas)
+data/docs/*
+!data/docs/.gitkeep
+cours_reference/
+# Données locales
+data/retours.jsonl
+mlruns/
+mlflow.db
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+# Fichiers temporaires d'Office
+~$*
