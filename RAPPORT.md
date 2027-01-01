@@ -11,7 +11,7 @@ Les informations de l'école (règlements, calendriers, chartes, guides) sont r�
 
 - 33 documents annuels de MyGES et 3 pages du site esgi.fr, convertis en Markdown avec `convertir_en_md.py`. Total : 397 pages, 633 passages.
 - Écartés : les listes nominatives d'étudiants, une image sans texte et une ancienne brochure (vers 2019), pour ne pas donner d'informations périmées.
-- Les cours du module ne sont pas dans le corpus. Ils ont servi à un premier prototype, dont les mesures sont dans `evaluation/prototype_cours/`.
+- Les cours du module ne sont pas dans le corpus. Ils ont seulement servi à un premier prototype.
 
 ## Méthode de mesure
 

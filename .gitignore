@@ -4,6 +4,9 @@
 data/docs/*
 !data/docs/.gitkeep
 cours_reference/
+evaluation/prototype_cours/
+# Réglages personnels de l'éditeur
+.vscode/
 # Données locales
 data/retours.jsonl
 mlruns/

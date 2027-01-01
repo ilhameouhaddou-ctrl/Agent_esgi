@@ -19,8 +19,6 @@ python scripts/convertir_en_md.py dossier_de_pdf/
 streamlit run app.py
 ```
 
-Dans VS Code : menu **Terminal → Exécuter la tâche → Installer le projet**, puis touche **F5** pour lancer le chatbot.
-
 Sans clé d'API, l'application affiche seulement les passages trouvés.
 
 ## Fonctionnement
