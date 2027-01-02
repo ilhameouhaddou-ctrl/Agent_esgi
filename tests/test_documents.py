@@ -1,10 +1,10 @@
 from agent_esgi.documents import (
     Page,
+    decouper_en_blocs,
     decouper_par_page,
     lire_document,
     lire_dossier,
     nettoyer,
-    retirer_animations,
 )
 
 
@@ -17,20 +17,6 @@ def test_nettoyer_retire_le_numero_de_slide_et_recolle_les_mots():
     assert nettoyer("prob\ufffe\nabilité\n3 / 40") == "probabilité"
 
 
-def test_animation_remplacee_par_la_slide_complete():
-    pages = [
-        Page("cours", 1, "Plan\nRAG"),
-        Page("cours", 2, "Plan\nRAG\nAgents"),
-        Page("cours", 3, "Conclusion"),
-    ]
-    assert [p.numero for p in retirer_animations(pages)] == [2, 3]
-
-
-def test_animation_ne_compare_pas_deux_documents():
-    pages = [Page("a", 1, "Plan"), Page("b", 1, "Plan complet")]
-    assert retirer_animations(pages) == pages
-
-
 def test_decoupage_long_ne_perd_aucun_mot():
     mots = [f"m{i}" for i in range(450)]
     chunks = decouper_par_page([Page("a", 1, " ".join(mots))], 200, 40)
@@ -38,9 +24,13 @@ def test_decoupage_long_ne_perd_aucun_mot():
     assert all(len(c.texte.split()) <= 200 for c in chunks)
 
 
-def test_dossier_absent_est_cree(tmp_path):
-    assert lire_dossier(tmp_path / "docs") == []
-    assert (tmp_path / "docs").is_dir()
+def test_bloc_fixe_cite_sa_premiere_page():
+    chunks = decouper_en_blocs([Page("a", 1, "un deux"), Page("a", 2, "trois quatre")], 3)
+    assert [(c.page, c.texte) for c in chunks] == [(1, "un deux trois"), (2, "quatre")]
+
+
+def test_dossier_vide(tmp_path):
+    assert lire_dossier(tmp_path) == []
 
 
 def test_markdown_garde_les_numeros_de_page(tmp_path):

@@ -1,18 +1,18 @@
 """L'agent : reformule, cherche, refuse si besoin, puis rédige avec ses sources."""
 
-from __future__ import annotations
-
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import documents as doc
-from . import recherche as rech
-from .llm import LLM, Message
+import numpy as np
 
-# Choisi sur le jeu dev : au plus 1 bonne question refusée sur 20.
-SEUIL_COUVERTURE = 0.40
-NB_PASSAGES = 5
+from .documents import Chunk, decouper, lire_dossier
+from .garde_fou import GardeFou
+from .llm import LLM
+from .recherche import creer_moteur
+from .reglages import Reglages
+from .texte import elargir
+
 REFUS = "Je ne trouve pas cette information dans les documents."
 
 # Contexte et règles de réponse, modifiables sans toucher au code.
@@ -22,64 +22,78 @@ CONSIGNES_REFORMULATION = """Réécris la dernière question pour qu'elle se com
 sans la conversation. Renvoie seulement la question, sans y répondre."""
 
 
-def _citations(texte: str) -> str:
-    """Certains modèles écrivent 【1†L4-L5】 au lieu de [1]."""
-    return re.sub(r"【(\d+)[^】]*】", r" [\1]", texte)
-
-
 @dataclass
 class Reponse:
     texte: str
-    sources: list[rech.Resultat] = field(default_factory=list)
+    sources: list[Chunk] = field(default_factory=list)
     refus: bool = False
 
 
 class Agent:
-    def __init__(self, chunks: list[doc.Chunk], llm: LLM | None = None):
+    def __init__(
+        self, chunks: list[Chunk], llm: LLM | None = None, reglages: Reglages = Reglages()
+    ):
         if not chunks:
             raise ValueError("Aucun document lisible : ajoutez des fichiers dans data/docs.")
-        moteurs = [rech.MoteurBM25(chunks), rech.MoteurLSA(chunks)]
-        self._moteur = rech.MoteurElargi(rech.MoteurHybride(moteurs))
-        self._hors_sujet = rech.DetecteurHorsSujet(chunks)
-        self._llm = llm
+        self.chunks = chunks
+        self.llm = llm
+        self.reglages = reglages
+        self.moteur = creer_moteur(chunks, reglages)
+        self.garde_fou = GardeFou(chunks, reglages)
 
     @classmethod
-    def depuis_dossier(cls, dossier: Path, llm: LLM | None = None) -> "Agent":
-        pages = doc.retirer_animations(doc.lire_dossier(dossier))
-        return cls(doc.decouper_par_page(pages), llm)
+    def depuis_dossier(
+        cls, dossier: Path, llm: LLM | None = None, reglages: Reglages = Reglages()
+    ) -> "Agent":
+        pages = lire_dossier(dossier)
+        return cls(decouper(pages, reglages), llm, reglages)
 
-    def chercher(self, question: str) -> tuple[list[rech.Resultat], bool]:
-        """Retourne les passages et indique si la question semble couverte."""
-        resultats = rech.chercher(self._moteur, question, NB_PASSAGES)
-        couverte = self._hors_sujet.couverture(question, resultats) >= SEUIL_COUVERTURE
-        return resultats, couverte
+    def repondre(self, question: str, historique: list[dict] | None = None) -> Reponse:
+        if self.llm and historique:
+            question = self.reformuler(question, historique)
 
-    def repondre(self, question: str, historique: list[Message] | None = None) -> Reponse:
-        question = self._reformuler(question, historique or [])
-        resultats, couverte = self.chercher(question)
-        if not couverte:
+        passages = self.chercher(question)
+        if self.est_hors_sujet(question, passages):
             return Reponse(REFUS, refus=True)
-        if self._llm is None:
-            return Reponse("Voici les passages les plus proches (aucun LLM configuré).", resultats)
-        passages = "\n\n".join(
-            f"[{i}] ({r.chunk.reference})\n{r.chunk.texte}" for i, r in enumerate(resultats, 1)
-        )
-        texte = self._llm.repondre(
-            [
-                {"role": "system", "content": SOCLE.read_text(encoding="utf-8")},
-                {"role": "user", "content": f"Passages :\n{passages}\n\nQuestion : {question}"},
-            ]
-        )
-        refus = not texte or REFUS in texte
-        return Reponse(REFUS, refus=True) if refus else Reponse(_citations(texte), resultats)
+        if self.llm is None:
+            return Reponse("Voici les passages les plus proches (aucun LLM configuré).", passages)
 
-    def _reformuler(self, question: str, historique: list[Message]) -> str:
-        if self._llm is None or not historique:
-            return question
-        echanges = "\n".join(f"{m['role']} : {m['content']}" for m in historique[-4:])
-        contenu = f"Conversation :\n{echanges}\n\nDernière question : {question}"
+        texte = self.rediger(question, passages)
+        if not texte or REFUS in texte:
+            return Reponse(REFUS, refus=True)
+        return Reponse(texte, passages)
+
+    def reformuler(self, question: str, historique: list[dict]) -> str:
+        """« Et elle ferme quand ? » devient « Quand ferme la bibliothèque ? »."""
+        conversation = ""
+        for message in historique[-4:]:
+            conversation += f"{message['role']} : {message['content']}\n"
+        contenu = f"Conversation :\n{conversation}\nDernière question : {question}"
+        return self.demander_au_llm(CONSIGNES_REFORMULATION, contenu) or question
+
+    def chercher(self, question: str, nombre: int | None = None) -> list[Chunk]:
+        """Retourne les meilleurs passages, du plus proche au moins proche."""
+        if self.reglages.glossaire:
+            question = elargir(question)
+        scores = self.moteur.scores(question)
+        ordre = np.argsort(-scores, kind="stable")
+        return [self.chunks[i] for i in ordre[: nombre or self.reglages.nb_passages]]
+
+    def est_hors_sujet(self, question: str, passages: list[Chunk]) -> bool:
+        return self.garde_fou.couverture(question, passages) < self.reglages.seuil
+
+    def rediger(self, question: str, passages: list[Chunk]) -> str:
+        contenu = "Passages :\n"
+        for numero, chunk in enumerate(passages, start=1):
+            contenu += f"[{numero}] ({chunk.reference})\n{chunk.texte}\n\n"
+        contenu += f"Question : {question}"
+        texte = self.demander_au_llm(SOCLE.read_text(encoding="utf-8"), contenu)
+        # Certains modèles écrivent 【1†L4-L5】 au lieu de [1].
+        return re.sub(r"【(\d+)[^】]*】", r" [\1]", texte)
+
+    def demander_au_llm(self, consignes: str, contenu: str) -> str:
         messages = [
-            {"role": "system", "content": CONSIGNES_REFORMULATION},
+            {"role": "system", "content": consignes},
             {"role": "user", "content": contenu},
         ]
-        return self._llm.repondre(messages) or question
+        return self.llm.repondre(messages)
