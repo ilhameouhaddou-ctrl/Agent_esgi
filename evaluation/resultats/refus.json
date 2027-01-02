@@ -6,19 +6,34 @@
   "acceptees_a_tort": [
    "Quelle est la capitale de l'Australie ?"
   ],
-  "nb_utiles": 20,
+  "nb_questions": 20,
   "nb_hors_sujet": 8
  },
  "test": {
-  "refusees_a_tort": [
-   "Dois-je dire au prof que j'ai utilisé une IA ?"
-  ],
+  "refusees_a_tort": [],
   "acceptees_a_tort": [
    "Quelle est la hauteur de la tour Eiffel ?",
    "Quel est le meilleur restaurant près de Nation ?",
    "Raconte-moi une blague sur les chats"
   ],
-  "nb_utiles": 20,
+  "nb_questions": 20,
   "nb_hors_sujet": 8
+ },
+ "bilan": {
+  "refusees_a_tort": [
+   "Je peux prêter ma carte étudiante ?"
+  ],
+  "acceptees_a_tort": [
+   "Comment installer Windows 11 ?",
+   "Quel est le salaire du directeur de l'ESGI ?",
+   "Qui a écrit Les Misérables ?",
+   "Combien font 17 fois 23 ?",
+   "Quel film regarder ce soir ?",
+   "Comment soigner une entorse ?",
+   "Quels sont les horaires du métro ligne 9 ?",
+   "Quelle est la population de la Chine ?"
+  ],
+  "nb_questions": 30,
+  "nb_hors_sujet": 10
  }
 }

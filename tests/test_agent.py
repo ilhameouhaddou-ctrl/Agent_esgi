@@ -2,7 +2,9 @@ import pytest
 
 from agent_esgi.agent import REFUS, SOCLE, Agent
 from agent_esgi.documents import Chunk
-from agent_esgi.recherche import MoteurBM25, chercher, elargir
+from agent_esgi.garde_fou import GardeFou
+from agent_esgi.reglages import Reglages
+from agent_esgi.texte import elargir, tokeniser
 
 CHUNKS = [
     Chunk("bibliotheque", 1, "La bibliothèque ouvre à 8 heures et ferme à 20 heures."),
@@ -23,8 +25,13 @@ class FauxLLM:
 
 
 def test_bm25_ignore_les_accents_et_le_pluriel():
-    resultats = chercher(MoteurBM25(CHUNKS), "conventions de stages signees", k=1)
-    assert resultats[0].chunk.source == "stage"
+    passages = Agent(CHUNKS).chercher("conventions de stages signees")
+    assert passages[0].source == "stage"
+
+
+def test_tokeniser_garde_les_racines_utiles():
+    assert tokeniser("Les absences") == tokeniser("absence")
+    assert tokeniser("le la les de") == []
 
 
 def test_le_glossaire_relie_les_mots_des_etudiants_a_ceux_de_l_ecole():
@@ -34,7 +41,7 @@ def test_le_glossaire_relie_les_mots_des_etudiants_a_ceux_de_l_ecole():
 def test_reponse_avec_sources():
     llm = FauxLLM("Elle ouvre à 8 heures [1].")
     reponse = Agent(CHUNKS, llm).repondre("À quelle heure ouvre la bibliothèque ?")
-    assert reponse.sources[0].chunk.source == "bibliotheque"
+    assert reponse.sources[0].source == "bibliotheque"
     assert "ouvre à 8 heures" in llm.appels[0][1]["content"]
 
 
@@ -53,7 +60,7 @@ def test_question_de_suivi_reformulee():
     llm = FauxLLM("À quelle heure ferme la bibliothèque ?", "À 20 heures [1].")
     historique = [{"role": "user", "content": "À quelle heure ouvre la bibliothèque ?"}]
     reponse = Agent(CHUNKS, llm).repondre("Et elle ferme quand ?", historique)
-    assert reponse.sources[0].chunk.source == "bibliotheque"
+    assert reponse.sources[0].source == "bibliotheque"
 
 
 def test_sans_document():
@@ -64,6 +71,19 @@ def test_sans_document():
 def test_le_garde_fou_connait_les_mots_des_etudiants():
     chunks = [*CHUNKS, Chunk("reglement", 5, "Toute fraude est sanctionnée.")]
     assert not Agent(chunks).repondre("Et si je triche ?").refus
+
+
+def test_couverture_entre_0_et_1():
+    garde_fou = GardeFou(CHUNKS)
+    assert garde_fou.couverture("recette de tajine", CHUNKS) == 0
+    assert garde_fou.couverture("convention de stage", CHUNKS) == 1
+
+
+def test_un_reglage_change_la_recherche():
+    chunks = [*CHUNKS, Chunk("reglement", 5, "Toute fraude est sanctionnée.")]
+    agent = Agent(chunks, reglages=Reglages(glossaire=False, nb_passages=2))
+    assert len(agent.chercher("triche")) == 2
+    assert agent.repondre("Et si je triche ?").refus
 
 
 def test_citations_remises_au_format_simple():
