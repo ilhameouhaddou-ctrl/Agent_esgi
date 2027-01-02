@@ -1,227 +1,159 @@
 # Agent ESGI : choix techniques et expériences
 
-Chaque choix de la version actuelle (V2), ce qui a été essayé à la place, le résultat et ce que ce résultat permet vraiment de dire. Tous les chiffres des parties 2 à 4 sortent de `evaluation/resultats/experiences.md`, reproductible avec :
+Ce document explique les choix de la version finale, ce qui a été essayé à la place et ce que les mesures permettent vraiment de dire.
 
-```bash
-pip install -r requirements.txt -r requirements-option.txt
-python scripts/experiences.py --embeddings
-```
-
-## 1. Méthode
+## 1. Comment on mesure
 
 | Jeu | Contenu | Rôle |
 |---|---|---|
 | `dev` | 20 questions + 8 hors sujet | choisir les réglages |
 | `test` | 20 questions + 8 hors sujet | confirmer |
-| bilan | 30 questions + 10 hors sujet | confirmer sur des questions écrites après les réglages |
+| `bilan` | 30 questions + 10 hors sujet | confirmer |
 
-- **hit@5** : part des questions dont un bon passage est parmi les 5 envoyés au LLM. C'est la mesure qui compte le plus : hors de ces 5 passages, le LLM ne peut pas répondre.
-- **MRR** : moyenne de 1/rang du premier bon passage (sur 10 résultats). 1 = toujours premier.
-- **Bon passage** : il vient du document attendu et contient l'extrait attendu.
-- **Intervalle à 95 %** : on retire au sort les questions avec remise, 10 000 fois, et on recalcule l'écart entre deux moteurs (bootstrap apparié). Si l'intervalle contient 0, on ne peut pas départager les moteurs.
-- Avec 20 questions, **une question vaut 5 points** de hit@5.
+- **MRR** : moyenne de 1/rang du premier bon passage. 1 = la bonne page est toujours première.
+- **hit@5** : part des questions dont une bonne page est parmi les 5 passages envoyés au LLM. Sans elle, le LLM ne peut pas répondre.
+- **Bon passage** : il vient du bon document et contient l'extrait attendu.
+- Avec 20 questions, **une seule question vaut 5 points** de hit@5.
 
-## 2. Synthèse
+## 2. Les trois versions
 
-| Choix retenu | Alternative principale | Niveau de preuve |
-|---|---|---|
-| V2 plutôt que V1 (TF-IDF, blocs) | V1 | **Solide** |
-| Un passage par page | blocs de 128 ou 200 mots | **Solide** |
-| Mots vides retirés | les garder | **Solide** |
-| 5 passages envoyés au LLM | 3 ou 8 | **Solide** |
-| BM25 avec k1 = 1,5 et b = 0,75 | autres valeurs | **Solide** (peu d'effet) |
-| 200 mots max, recouvrement 40 | 150/30, 300/60 | Fragile |
-| Racinisation | aucune | Fragile |
-| Glossaire | aucun | Fragile |
-| LSA plutôt qu'embeddings E5 | E5 | Compromis assumé |
-| Garde-fou par couverture des mots, seuil 0,40 | score BM25, cosinus | Fragile |
-| Retrait des animations | aucun | Effet marginal |
-| Retrait des accents | les garder | Non démontré |
-| Ajouter LSA à BM25 | BM25 seul | **Non démontré** |
-| Fusion par rangs (RRF) | somme des scores | **Non démontré** |
-| LLM, température 0, `socle.md`, reformulation | | **Non mesuré** |
+| Version | Recherche | dev MRR / hit@5 | test | bilan |
+|---|---|---|---|---|
+| V1 | TF-IDF, blocs de 128 mots | 0,425 / 0,65 | 0,310 / 0,45 | 0,350 / 0,60 |
+| V2 | BM25 + LSA fusionnés, glossaire, par page | 0,698 / 0,90 | 0,606 / 0,85 | 0,613 / 0,80 |
+| **Finale** | BM25, glossaire, par page | 0,711 / 0,85 | 0,665 / 0,85 | 0,648 / 0,77 |
+
+**Pourquoi simplifier la V2 ?** LSA et la fusion des classements rendaient le code plus difficile à expliquer, sans gain démontré.
+
+- On gagne : bonne page mieux classée sur les trois jeux, démarrage plus rapide, moins de code.
+- On perd : une question en hit@5 sur `dev` et une sur `bilan`. Le garde-fou refuse aussi moins de hors sujet sur `bilan` (2 sur 10 au lieu de 4).
+- Ces écarts tiennent à une ou deux questions : aucune des deux versions n'est nettement meilleure.
 
 ## 3. Les choix, un par un
 
-### 3.1 De la V1 à la V2
+Chaque partie correspond à un script, qui se lance seul et écrit son tableau dans `evaluation/resultats/`.
 
-| Moteur | dev MRR / hit@5 | test | bilan |
-|---|---|---|---|
-| V1 : TF-IDF, blocs de 128 mots | 0,425 / 0,65 | 0,310 / 0,45 | 0,350 / 0,60 |
-| V2 : BM25 + LSA + glossaire, par page | 0,698 / 0,90 | 0,606 / 0,85 | 0,613 / 0,80 |
-
-Écart de MRR sur test + bilan (50 questions) : **+0,276, intervalle [+0,157 ; +0,394]**. C'est le résultat le plus solide du projet.
-
-### 3.2 Découpage : un passage par page
-
-| Découpage (moteur V2) | dev hit@5 | test hit@5 | bilan hit@5 | Blocs à cheval sur 2 pages |
-|---|---|---|---|---|
-| blocs de 128 mots | 0,85 | | | 40 % |
-| blocs de 200 mots | **1,00** | 0,55 | 0,70 | 54 % |
-| une page (retenu) | 0,90 | **0,85** | **0,80** | 0 % |
-
-- **Justification 1, les citations.** Un bloc de taille fixe prend le numéro de sa première page. Environ un bloc sur deux couvre deux pages : la page citée peut être fausse.
-- **Justification 2, la généralisation.** Les blocs de 200 mots sont les meilleurs sur `dev` et s'effondrent sur `test`. C'est un bon exemple de réglage choisi sur trop peu de questions.
-
-### 3.3 Taille des passages : 200 mots, recouvrement 40
-
-| Taille / recouvrement | dev MRR / hit@5 | test | bilan |
-|---|---|---|---|
-| 100 / 20 | 0,621 / 0,90 | | |
-| 150 / 30 | 0,746 / 0,95 | 0,582 / 0,80 | 0,504 / 0,80 |
-| **200 / 40** | 0,698 / 0,90 | 0,606 / 0,85 | 0,613 / 0,80 |
-| 300 / 60 | 0,746 / 0,90 | 0,609 / 0,85 | 0,594 / 0,83 |
-| 500 / 100 | 0,746 / 0,95 | | |
-
-D'autres tailles font mieux sur `dev`, sans que `test` et le bilan le confirment. On garde 200, qui limite aussi le texte envoyé au LLM (748 mots pour 5 passages, contre 934 à 300). Le recouvrement n'a pas d'effet démontré (0, 40 et 80 : MRR 0,692, 0,698, 0,668).
-
-### 3.4 Retrait des animations (seuil 0,95)
-
-Sans retrait : 397 pages, MRR dev 0,671. Avec : 394 pages, 0,698. Le hit@5 ne change pas. La règle venait des slides de cours ; sur les documents de l'école, elle ne retire que 3 pages.
-
-### 3.5 Préparation des mots
-
-| Variante (V2, dev) | MRR | hit@5 |
-|---|---|---|
-| complet (retenu) | 0,698 | 0,90 |
-| sans racinisation | 0,643 | 0,95 |
-| mots vides conservés | 0,778 | 0,90 |
-| accents gardés | 0,653 | 0,90 |
-| sans le nom du document | 0,698 | 0,85 |
-
-- **Mots vides** : les garder améliore le MRR sur `dev` (0,778) et `test` (0,707), mais fait sortir de bonnes pages du top 5 : hit@5 0,75 contre 0,85 sur `test`, 0,67 contre 0,80 sur le bilan (MRR 0,508 contre 0,613). On les retire. Sans le troisième jeu, on aurait pu conclure l'inverse.
-- **Racinisation** (Snowball français) : « absences » retrouve « absence ». Elle améliore le MRR, pas le hit@5.
-- **Accents** : un test avec les questions tapées sans accents ne montre **aucune différence** (BM25 + glossaire : 0,716 en les gardant, 0,711 en les retirant). Le choix est prudent, pas prouvé.
-
-### 3.6 BM25
-
-`score = Σ IDF(mot) · f·(k1+1) / (f + k1·(1 − b + b·longueur/longueur moyenne))`, où f est la fréquence du mot dans le passage. `k1` règle la saturation des répétitions, `b` la pénalité des passages longs.
-
-En faisant varier k1 (0,9 à 2,0) puis b (0,3 à 0,9), le MRR dev reste entre 0,694 et 0,727 et le hit@5 à 0,90. Le moteur y est peu sensible : on garde les valeurs par défaut de `rank_bm25`.
-
-### 3.7 LSA : n-grammes de caractères et SVD à 150 dimensions
-
-TF-IDF sur des suites de 3 à 5 caractères, puis réduction par SVD (décomposition en valeurs singulières), puis cosinus.
-
-| Variante (dans la V2, dev) | MRR | hit@5 |
-|---|---|---|
-| 3-5, SVD 150 (retenu) | 0,698 | 0,90 |
-| SVD 50 / 100 / 300 | 0,584 / 0,637 / 0,658 | 0,85 / 0,85 / 0,95 |
-| sans SVD | 0,673 | 0,90 |
-| n-grammes 2-4 / 4-6 | 0,638 / 0,698 | 0,90 / 0,95 |
-| mots entiers | 0,603 | 0,90 |
-| sans TF sous-linéaire | 0,593 | 0,90 |
-
-Les n-grammes tolèrent les variantes d'un mot (« redoubler », « redoublement »). 150 dimensions donnent le meilleur MRR parmi 50, 100, 150 et 300.
-
-### 3.8 Hybride : ajouter LSA à BM25
-
-| Moteur (avec glossaire) | dev | test | bilan |
-|---|---|---|---|
-| BM25 seul | 0,711 / 0,85 | 0,665 / 0,85 | 0,649 / 0,77 |
-| BM25 + LSA (V2) | 0,698 / 0,90 | 0,606 / 0,85 | 0,613 / 0,80 |
-
-**À dire honnêtement : l'apport de LSA n'est pas démontré.** BM25 seul a un meilleur MRR partout. La V2 ne gagne qu'une question en hit@5 sur `dev` et sur le bilan. Écart V2 − BM25 sur 50 questions : −0,045 [−0,133 ; +0,033].
-
-### 3.9 Fusion : Reciprocal Rank Fusion
-
-`score(passage) = Σ sur les moteurs de 1 / (60 + rang)`. Elle n'utilise que les rangs, donc pas besoin de mettre les scores BM25 et cosinus à la même échelle. 60 est la valeur de l'article d'origine (Cormack et al., 2009) ; de 5 à 100, le MRR dev bouge de 0,692 à 0,698.
-
-| Fusion | dev | test | bilan |
-|---|---|---|---|
-| RRF (retenu) | 0,698 / 0,90 | 0,606 / 0,85 | 0,613 / 0,80 |
-| somme des scores ramenés entre 0 et 1 | 0,780 / 0,90 | 0,684 / 0,85 | 0,632 / 0,80 |
-
-**La somme des scores fait mieux en MRR sur les trois jeux**, à hit@5 égal. RRF se défend par sa simplicité, pas par nos mesures. C'est l'amélioration la plus prometteuse à essayer.
-
-### 3.10 Glossaire des mots d'étudiants
-
-| V2 | dev | test | bilan |
-|---|---|---|---|
-| sans glossaire | 0,652 / 0,90 | 0,476 / 0,65 | 0,569 / 0,80 |
-| avec glossaire | 0,698 / 0,90 | 0,606 / 0,85 | 0,613 / 0,80 |
-
-- Il relie le vocabulaire des étudiants à celui des documents (« prof » et « intervenant »).
-- **Réserve importante** : le gain de MRR est de +0,13 sur `test`, contre +0,05 sur `dev` et +0,04 sur le bilan, où le hit@5 ne change pas. Des entrées ont probablement été écrites en connaissant les questions de `test`. L'historique git ne permet pas de le vérifier. Le chiffre à retenir est celui du bilan : **+0,044 [0,000 ; +0,106]**, un gain faible.
-- 9 entrées ne s'activent sur aucune des 70 questions.
-
-### 3.11 LSA plutôt que des embeddings neuronaux (E5)
-
-Modèle comparé : `intfloat/multilingual-e5-small`.
+### Moteur de recherche (`exp_moteurs.py`)
 
 | Moteur | dev | test | bilan |
 |---|---|---|---|
-| V2 (BM25 + LSA) | 0,698 / 0,90 | 0,606 / 0,85 | 0,613 / 0,80 |
-| E5 seul | 0,508 / 0,75 | 0,476 / 0,65 | 0,427 / 0,53 |
-| BM25 + E5 | 0,672 / 0,90 | 0,588 / 0,75 | 0,751 / 0,80 |
-| BM25 + LSA + E5 | 0,756 / 0,90 | 0,637 / 0,85 | 0,714 / 0,80 |
+| V1 : TF-IDF, blocs, sans glossaire | 0,425 / 0,65 | 0,310 / 0,45 | 0,350 / 0,60 |
+| TF-IDF, mêmes passages que la version finale | 0,567 / 0,75 | 0,618 / 0,80 | 0,428 / 0,57 |
+| **BM25** | 0,711 / 0,85 | 0,665 / 0,85 | 0,648 / 0,77 |
 
-| Coût mesuré sur CPU (une mesure) | indexation | par question |
-|---|---|---|
-| LSA | 5 s | 13 ms |
-| E5 | 48 s | 13 ms |
+BM25 est meilleur sur les trois jeux. C'est aussi le conseil du cours : TF-IDF pour comprendre, BM25 en pratique. Ce test ne sépare pas tout : notre TF-IDF ne retire ni les mots vides ni les terminaisons.
 
-- E5 **seul** est nettement moins bon que la V2.
-- **BM25 + LSA + E5** classe mieux (MRR plus haut sur les trois jeux), mais le hit@5 est **identique**. Sur le bilan, l'écart en sa faveur est de 0,101 [0,020 ; 0,195] ; sur test + bilan, il n'est plus net.
-- **Décision** : rester sur LSA. Le LLM recevrait autant de bons passages, et E5 ajoute PyTorch, un modèle à télécharger et une indexation dix fois plus longue.
+### Découpage (`exp_decoupage.py`)
 
-### 3.12 Cinq passages
-
-| k | 1 | 3 | **5** | 8 | 10 |
-|---|---|---|---|---|---|
-| hit@k dev | 0,55 | 0,80 | **0,90** | 0,95 | 0,95 |
-| mots envoyés | 157 | 453 | **748** | 1167 | 1478 |
-
-Passer de 5 à 8 gagne une question sur 20 pour 56 % de texte en plus.
-
-### 3.13 Garde-fou : couverture des mots de la question
-
-`couverture = somme des IDF des mots de la question présents dans le passage / somme des IDF de tous ses mots`, sur le meilleur des 5 passages, avec `IDF = log(1 + N / (1 + nombre de passages contenant le mot))`.
-
-| Signal | AUC dev | AUC test | AUC bilan | Refus à tort sur le bilan* |
+| Découpage | dev | test | bilan | Mots envoyés (dev) |
 |---|---|---|---|---|
-| couverture (retenu) | **0,981** | 0,869 | 0,805 | **4/30** |
-| meilleur score BM25 | 0,956 | 0,881 | 0,877 | 16/30 |
-| meilleur cosinus LSA | 0,931 | 0,662 | 0,693 | 13/30 |
-| meilleur cosinus E5 | 0,919 | 0,938 | 0,823 | 6/30 |
+| blocs de 128 mots | 0,683 / 0,85 | 0,597 / 0,75 | 0,546 / 0,67 | 620 |
+| blocs de 200 mots | 0,696 / 0,95 | 0,541 / 0,75 | 0,644 / 0,73 | 932 |
+| **une page, 200 mots max** | 0,711 / 0,85 | 0,665 / 0,85 | 0,648 / 0,77 | 734 |
+| une page, 500 mots max | 0,772 / 0,95 | 0,667 / 0,90 | 0,708 / 0,80 | 1054 |
 
-AUC : probabilité qu'une bonne question ait un score plus haut qu'une question hors sujet (1 = parfait, 0,5 = hasard).
-\* Au seuil le plus strict qui ne refuse qu'une bonne question de `dev`.
+- **Une page par passage** permet de citer la bonne page. Un bloc fixe peut couvrir deux pages.
+- Les blocs de 200 mots sont très bons sur `dev` et moins bons ailleurs : choisir sur un seul jeu aurait été une erreur.
+- **Piste** : des passages de 500 mots font mieux sur les trois jeux, pour environ 40 % de texte en plus. Un long passage contient aussi plus facilement l'extrait attendu. À vérifier avec de nouvelles questions.
 
-- **Pourquoi la couverture** : meilleure sur `dev`, et son seuil se transporte mieux d'un jeu à l'autre que celui d'un score BM25, qui dépend de la longueur de la question.
-- **Seuil 0,40** : de 0,35 à 0,50, `dev` donne le même résultat (1 refus à tort, 7 hors sujet refusés sur 8). On reste dans ce palier sans monter, car le LLM forme une seconde barrière.
-- **Limite** : hors sujet refusés : 7/8 sur `dev`, 5/8 sur `test`, **4/10 sur le bilan**. Le garde-fou se généralise mal. Avec le LLM : 9/10.
+### Préparation du texte (`exp_pretraitement.py`)
 
-## 4. Évaluation des réponses
+| Variante | dev | test | bilan |
+|---|---|---|---|
+| **version finale** | 0,711 / 0,85 | 0,665 / 0,85 | 0,648 / 0,77 |
+| sans racinisation | 0,640 / 0,85 | 0,662 / 0,75 | 0,597 / 0,83 |
+| mots vides gardés | 0,782 / 0,80 | 0,734 / 0,85 | 0,542 / 0,73 |
+| accents gardés | 0,713 / 0,85 | 0,690 / 0,90 | 0,628 / 0,77 |
+| sans le nom du document | 0,700 / 0,80 | 0,593 / 0,85 | 0,617 / 0,77 |
 
-| Avis après relecture (30 questions) | Nombre |
+- **Racinisation** : « absences » retrouve « absence ». Meilleur MRR, mais hit@5 variable.
+- **Mots vides** : résultats partagés. Les garder affaiblit le garde-fou : 4 hors sujet refusés sur 8 au lieu de 7 sur `dev`.
+- **Accents** : pas d'effet démontré. On les retire pour les étudiants qui écrivent sans accents.
+
+### Réglages de BM25 (`exp_bm25.py`)
+
+`k1` règle l'effet des répétitions, `b` celui de la longueur du passage. Le MRR sur `dev` ne bouge presque pas (0,710 à 0,714) : on garde les valeurs habituelles, 1,5 et 0,75.
+
+### Glossaire (`exp_glossaire.py`)
+
+| | dev | test | bilan |
+|---|---|---|---|
+| sans glossaire | 0,626 / 0,80 | 0,578 / 0,60 | 0,634 / 0,80 |
+| **avec glossaire** | 0,711 / 0,85 | 0,665 / 0,85 | 0,648 / 0,77 |
+
+Il relie les mots des étudiants à ceux de l'école (« prof » et « intervenant »).
+
+**Réserve importante** : le gain est fort sur `test` et presque nul sur `bilan`. Des mots ont sans doute été ajoutés en connaissant les questions de `test`. Le résultat de `bilan` est donc le plus honnête. Neuf mots ne servent à aucune de nos 70 questions.
+
+### Nombre de passages (`exp_nb_passages.py`)
+
+| Passages envoyés | 1 | 3 | **5** | 8 | 10 |
+|---|---|---|---|---|---|
+| bonne page envoyée, dev | 0,55 | 0,85 | **0,85** | 0,90 | 1,00 |
+| bonne page envoyée, test | 0,50 | 0,85 | **0,85** | 0,95 | 0,95 |
+| bonne page envoyée, bilan | 0,53 | 0,77 | **0,77** | 0,83 | 0,83 |
+| mots envoyés, dev | 143 | 456 | **734** | 1155 | 1445 |
+
+5 est un compromis entre la bonne page et la quantité de texte. Sur nos questions, 3 passages suffiraient. On garde 5, car une réponse peut dépendre de plusieurs pages, ce que nos questions mesurent mal.
+
+### Garde-fou (`exp_garde_fou.py`)
+
+Il calcule la part des mots de la question présents dans le meilleur passage. Les mots rares comptent plus (IDF).
+
+| Seuil | Bonnes questions refusées (dev, test, bilan) | Hors sujet refusés (dev, test, bilan) |
+|---|---|---|
+| 0,30 | 0/20, 0/20, 0/30 | 4/8, 1/8, 2/10 |
+| **0,40** | 1/20, 0/20, 1/30 | 7/8, 5/8, 2/10 |
+| 0,50 | 1/20, 3/20, 2/30 | 7/8, 5/8, 6/10 |
+| 0,60 | 3/20, 4/20, 11/30 | 8/8, 6/8, 8/10 |
+
+- On préfère un seuil bas : le LLM peut encore refuser ensuite, alors qu'une bonne question refusée est perdue.
+- **Limite** : le garde-fou compare des mots, pas le sens. « Comment installer Windows 11 ? » passe, car ces mots existent dans les documents.
+
+### Embeddings (`exp_embeddings.py`)
+
+| | dev | test | bilan |
+|---|---|---|---|
+| E5 (`multilingual-e5-small`), avec glossaire | 0,647 / 0,85 | 0,515 / 0,65 | 0,466 / 0,60 |
+| **BM25** | 0,711 / 0,85 | 0,665 / 0,85 | 0,648 / 0,77 |
+
+E5 est moins bon que BM25 sur nos questions, et il demande d'installer PyTorch. On ne le garde pas. Un seul modèle a été essayé.
+
+## 4. Ce qui n'a pas marché
+
+Mesures détaillées dans `evaluation/resultats/anciennes_experiences.md`. Le code est dans l'historique git.
+
+| Essai | Résultat |
 |---|---|
-| Juste | 22 |
-| Partielle | 2 |
-| Fausse | 1 |
-| Refus à tort | 5 |
+| LSA ajouté à BM25 | pas de gain démontré, MRR plus bas sur les trois jeux |
+| Fusion des classements par rangs (RRF) | moins bonne que la somme des scores ; inutile avec un seul moteur |
+| Retrait des slides animées | 3 pages sur 397, aucun effet sur la version finale |
+| Blocs de taille fixe | bons sur `dev`, moins bons sur les autres jeux |
 
-Le LLM juge est d'accord avec la relecture dans 27 cas sur 30 : il a rejeté 2 réponses justes et accepté 1 réponse partielle. Ces chiffres viennent de l'exécution enregistrée dans le dépôt ; elle n'a pas été relancée (clé d'API nécessaire) et a précédé `socle.md`, d'après le rapport.
+## 5. Les réponses du LLM
 
-## 5. Ce qui n'est pas mesuré
+30 questions du jeu `bilan`, notées par un LLM juge puis relues (`evaluation/resultats/relecture.md`).
 
-| Choix | Expérience à faire |
-|---|---|
-| Modèle `gpt-oss-120b` | mêmes 30 questions avec 2 autres modèles : justesse, refus, latence |
-| Température 0 | 3 passages à 0 et 3 à 1 : compter les réponses qui changent |
-| `socle.md` | mêmes questions avec une consigne minimale, puis avec le socle |
-| Reformulation des questions de suivi | une dizaine de dialogues à 2 tours : hit@5 avec et sans |
-| Masquage des données | compter les oublis sur un échantillon de pages relues à la main |
-| Extraction PDF (`pypdfium2`) | comparer à une autre bibliothèque sur quelques PDF avec tableaux |
+| Avis après relecture | V2 | Version finale |
+|---|---|---|
+| Juste | 22 | 22 |
+| Partielle | 2 | 1 |
+| Fausse | 1 | **3** |
+| Refus à tort | 5 | 4 |
+| Hors sujet refusés, avec le LLM | 9/10 | 9/10 |
 
-## 6. Limites de ces expériences
+- Autant de réponses justes, mais **deux réponses fausses de plus**. C'est le point faible de la version finale : une réponse fausse est plus gênante qu'un refus.
+- Causes des 3 réponses fausses : la bonne page n'était pas envoyée au LLM (préavis, dossier de bourse), ou le graphique était mal extrait du PDF (part de femmes en IA).
+- Les 4 refus à tort viennent de la recherche : la bonne page n'était pas dans les 5 passages.
+- Le juge est d'accord avec la relecture dans 29 cas sur 30.
+- Une seule exécution par version : un écart d'une ou deux réponses peut être dû au hasard.
+
+## 6. Limites
 
 - Peu de questions : la plupart des écarts tiennent à une ou deux d'entre elles.
-- Beaucoup de comparaisons ont été faites : un écart « net » isolé peut être dû au hasard.
-- `test` et le bilan ont maintenant servi à comparer des variantes. **Avant de changer un réglage, écrire de nouvelles questions**, si possible avec d'autres étudiants.
-- Les passages longs contiennent plus facilement l'extrait attendu, ce qui peut les avantager.
-- Les questions ont été écrites à partir des documents, avec l'aide d'une IA.
+- `test` et `bilan` ont servi à comparer plusieurs versions, y compris pour choisir la version finale. Ils ne sont plus vraiment neufs : il faudrait de nouvelles questions.
+- Non mesurés : le choix du modèle, `socle.md`, la température 0 et la reformulation des questions de suivi.
 
 ## 7. Usage de l'IA
 
-La charte de l'école demande de le mentionner. Le rapport déclare déjà l'aide d'une IA pour le code, les tests, les questions et la rédaction. Les expériences de ce document, `scripts/experiences.py` et ce texte ont été produits avec une IA ; à relire, comprendre et valider par le groupe avant de les présenter.
+La charte de l'école demande de le mentionner. Une IA a aidé pour le code, les tests, les questions, les expériences et la rédaction de ce document. À relire, comprendre et valider par le groupe avant de les présenter.

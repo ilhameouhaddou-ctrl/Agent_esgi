@@ -35,15 +35,15 @@
     }
    ],
    "reponse": "10/20.",
-   "obtenue": "Pour qu’un bloc de compétences soit considéré comme validé, il faut :\n\n- une **moyenne générale du bloc** ≥ 10/20,  \n- aucune matière avec une **note égale à 0/20**,  \n- et il ne doit **pas exister deux UV du même bloc** dont la note soit **strictement inférieure à 6/20**.  \n\nCes critères sont indiqués dans le règlement pédagogique [1] et rappelés dans le support de présentation [4].",
+   "obtenue": "Il faut obtenir une moyenne générale du bloc d’au moins 10/20 pour le valider [1][2][5].  \nCette moyenne doit être accompagnée d’aucune matière à 0/20 et aucun groupe de deux UV du même bloc ne doit être strictement inférieur à 6/20 [1][5].  \nCes critères s’appliquent tant pour le cycle Bachelor que pour le cycle Mastère.  \nSi le bloc ne satisfait pas ces conditions, l’apprenant doit passer une épreuve de rattrapage dont la note doit être ≥ 10/20 [3][4].",
    "pages": [
     "reglement_pedagogique_26_27, p. 6",
     "reglement_pedagogique_26_27, p. 10",
     "reglement_pedagogique_26_27, p. 7",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 25",
-    "reglement_pedagogique_26_27, p. 11"
+    "reglement_pedagogique_26_27, p. 11",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 26"
    ],
-   "juste": false
+   "juste": true
   },
   {
    "question": "Est-ce que je peux utiliser mon téléphone comme calculatrice ?",
@@ -54,13 +54,13 @@
     }
    ],
    "reponse": "Non.",
-   "obtenue": "Non, un téléphone portable ne peut pas être utilisé comme calculatrice lors d’un examen. [1]",
+   "obtenue": "Non, vous ne pouvez pas utiliser votre téléphone portable comme calculatrice lors d’une épreuve ; seuls les téléphones sont interdits de toute fonction de calcul et les calculatrices autorisées sont les modèles simples non‑programmables réservés aux épreuves mathématiques [1]. Cette interdiction s’applique sauf indication écrite et validée par la Direction pédagogique, auquel cas le dispositif doit être explicitement autorisé sur le sujet d’examen [1].",
    "pages": [
     "reglement_pedagogique_26_27, p. 4",
-    "guide_des_mediateurs_de_l_apprentissage, p. 1",
-    "prevention_et_signalement_harcelement_bizutage, p. 8",
-    "guide_des_mediateurs_de_l_apprentissage, p. 2",
-    "brochure_sante_et_securite, p. 2"
+    "luttons_contre_les_addictions, p. 4",
+    "brochure_sante_et_securite, p. 2",
+    "brochure_securite_sante_des_apprentis, p. 3",
+    "reglement_interieur_26_27, p. 11"
    ],
    "juste": true
   },
@@ -73,7 +73,7 @@
     }
    ],
    "reponse": "Non, la note est de 0/20.",
-   "obtenue": "Non, le retard n’est pas accepté aux partiels ; aucun retard ne sera toléré et la note sera de 0/20 même avec justificatif【1†L4-L5】【4†L1-L2】.",
+   "obtenue": "Non, aucun retard n’est toléré aux partiels ; la note de la matière sera de 0/20 même avec justificatif [1][2][4][5].  \nSi un apprenant arrive en retard, il est considéré comme absent et exclu de l’épreuve.  \nLe règlement précise que la sortie de la salle d’examen avant 45 minutes n’est pas autorisée, et toute sortie entraîne l’exclusion.  \nEn cas de fraude ou d’indiscipline liée au retard, des sanctions supplémentaires (avertissement, exclusion) peuvent être appliquées.  \nIl convient donc d’arriver à l’heure pour éviter la note de 0/20.",
    "pages": [
     "reglement_pedagogique_26_27, p. 4",
     "reglement_pedagogique_26_27, p. 4",
@@ -100,13 +100,13 @@
     }
    ],
    "reponse": "8h à 18h selon le règlement, 8h à 20h45 selon la présentation.",
-   "obtenue": "L’école est ouverte tous les jours, du lundi au samedi, de 8 h 00 à 18 h 00 (sauf cas exceptionnels) [3].  \n\nSur les différents sites :  \n- Nation 1 : 8 h 00 – 20 h 45 [5]  \n- Erard : 8 h 00 – 20 h 45 [5]  \n- Nation 2 : les horaires dépendent des heures de cours [5].",
+   "obtenue": "L’établissement est ouvert du lundi au samedi de 8 h 00 à 18 h 00, sauf cas exceptionnels [5].  \nSur le campus Nation 1, les locaux sont accessibles de 8 h 00 à 20 h 45 [1][2].  \nLe campus Erard suit les mêmes horaires : 8 h 00–20 h 45 [1][2].  \nLe campus Nation 2 ouvre « en fonction des heures de vos cours » [1][2].  \nComme les horaires diffèrent selon le site, il est conseillé de vérifier auprès de l’attaché de promotion ou du service d’accueil du campus concerné.",
    "pages": [
-    "ppt_de_pre_rentree_5iabd_26_27, p. 36",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 4",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 4",
     "reglement_pedagogique_26_27, p. 18",
-    "reglement_pedagogique_26_27, p. 16",
-    "ppt_de_pre_rentree_5_si_2026_2027, p. 38",
-    "ppt_de_pre_rentree_5_si_2026_2027, p. 4"
+    "ppt_de_pre_rentree_5iabd_26_27, p. 36",
+    "reglement_pedagogique_26_27, p. 16"
    ],
    "juste": true
   },
@@ -119,13 +119,13 @@
     }
    ],
    "reponse": "Une contribution annuelle obligatoire payée au CROUS.",
-   "obtenue": "La CVEC (Contribution de Vie Étudiante et de Campus) est une contribution annuelle obligatoire que doivent payer les apprenants en formation initiale (y compris les contrats en apprentissage) auprès du CROUS ; elle constitue un préalable à toute inscription dans l’enseignement supérieur et donne lieu à une attestation à présenter lors de l’inscription【1】.",
+   "obtenue": "La CVEC (Contribution Vie Étudiante et Campus) est une contribution annuelle obligatoire que les apprenants en formation initiale (y compris les contrats d’apprentissage) doivent régler auprès du CROUS avant toute inscription dans l’enseignement supérieur [1]. Le paiement s’effectue en ligne sur le site https://www.messervices.etudiant.gouv.fr et l’attestation délivrée doit être présentée avant le début des cours [1]. Les apprenants en formation continue (contrat de professionnalisation) ne sont pas assujettis à la CVEC, sauf s’ils n’ont pas trouvé de contrat au 1 janvier de l’année scolaire ; dans ce cas ils doivent s’acquitter de la CVEC et présenter l’attestation dès la reprise des cours [1].",
    "pages": [
     "reglement_pedagogique_26_27, p. 15",
     "reglement_pedagogique_26_27, p. 15",
-    "brochure_sante_et_securite, p. 2",
-    "brochure_sante_et_securite, p. 2",
-    "aide_a_distance_en_sante, p. 1"
+    "aide_a_distance_en_sante, p. 1",
+    "aide_a_distance_en_sante, p. 2",
+    "aide_a_distance_en_sante, p. 2"
    ],
    "juste": true
   },
@@ -138,15 +138,15 @@
     }
    ],
    "reponse": "20 % de la note, avec 40 % pour le suivi et 40 % pour le projet.",
-   "obtenue": "La soutenance du projet FYC est évaluée à hauteur de 20 % de la note finale, les 40 % restants étant attribués aux séances de suivi et au projet de recherche lui‑même【2】.",
+   "obtenue": "La soutenance FYC compte pour 20 % de la note finale, les 40 % restants étant attribués aux séances de suivi et à la régularité du travail, et aux 40 % du projet de recherche FYC [1].",
    "pages": [
-    "ppt_de_pre_rentree_5iabd_26_27, p. 17",
     "fyc_presentation_consignes, p. 21",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 17",
     "fyc_presentation_consignes, p. 18",
     "fyc_presentation_consignes, p. 4",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 17"
+    "fyc_presentation_consignes, p. 17"
    ],
-   "juste": false
+   "juste": true
   },
   {
    "question": "Le plan du FYC peut-il être généré par une IA ?",
@@ -157,13 +157,13 @@
     }
    ],
    "reponse": "Non.",
-   "obtenue": "Non, le plan du FYC ne doit pas être généré par une IA : les plans générés par un agent IA sont interdits ([5]).",
+   "obtenue": "Non, le plan du FYC ne doit pas être généré par une IA : les consignes précisent que les « plans générés par un agent IA sont interdits » [1]. Cette interdiction s’inscrit dans la charte de déontologie qui autorise l’IA uniquement comme aide à la rédaction ou à la recherche, mais jamais pour produire un travail « clé en main » sans réflexion personnelle [2]. Ainsi, l’apprenant doit élaborer le plan lui‑même et ne peut pas le confier à un outil d’IA. Toute tentative de triche, y compris l’usage d’une IA pour créer le plan, entraînera des sanctions disciplinaires [3].",
    "pages": [
+    "fyc_presentation_consignes, p. 6",
     "charte_deontologie_utilisation_ia, p. 1",
+    "fyc_presentation_consignes, p. 22",
     "charte_deontologie_utilisation_ia, p. 1",
-    "charte_deontologie_utilisation_ia, p. 1",
-    "charte_deontologie_utilisation_ia, p. 1",
-    "fyc_presentation_consignes, p. 6"
+    "charte_deontologie_utilisation_ia, p. 1"
    ],
    "juste": true
   },
@@ -176,12 +176,12 @@
     }
    ],
    "reponse": "4 étudiants.",
-   "obtenue": "Il y a **4 étudiants** dans chaque groupe FYC【2】.",
+   "obtenue": "Un groupe FYC est composé de **4 étudiants** (groupe de 4 étudiants de 4A, avec possibilité de mélange de filières) [2].",
    "pages": [
     "fyc_presentation_consignes, p. 21",
     "fyc_presentation_consignes, p. 4",
-    "fyc_consignes_poster, p. 1",
     "fyc_presentation_consignes, p. 6",
+    "fyc_presentation_consignes, p. 9",
     "fyc_consignes_poster, p. 1"
    ],
    "juste": true
@@ -195,13 +195,13 @@
     }
    ],
    "reponse": "1 mois.",
-   "obtenue": "Le préavis :  \n\n- Après la saisine du médiateur, l’apprenti doit attendre **au moins 5 jours calendaires** avant de pouvoir notifier à l’employeur sa volonté de rompre le contrat.  \n- Une fois l’employeur informé (lettre recommandée avec AR ou remise en main propre contre signature), un **délai minimum de 7 jours** s’applique avant que la rupture ne devienne effective.  \n\nAinsi, le préavis minimal comprend 5 jours avant notification + 7 jours après notification, soit **au moins 12 jours** au total.  \n\nSources : [3] et [1].",
+   "obtenue": "Le préavis minimal est de sept jours calendaires après que l’employeur a été informé de la rupture (lettre recommandée avec accusé de réception ou remise en main propre) [3]. Avant de pouvoir notifier l’employeur, l’apprenti doit attendre au moins cinq jours calendaires suivant la saisine du médiateur [3]. Ces durées sont des minima ; un préavis plus long peut être négocié dans le cadre de la médiation [1][3]. Si l’apprenti est mineur, le responsable légal peut saisir le médiateur, mais le délai de préavis reste le même [3]. Ainsi, le délai total minimal avant que la rupture ne devienne effective est de cinq jours + sept jours, soit douze jours calendaires, sous réserve d’un éventuel accord plus long [3].",
    "pages": [
     "guide_de_securisation_des_parcours, p. 5",
-    "reglement_pedagogique_26_27, p. 6",
-    "guide_de_securisation_des_parcours, p. 5",
     "guide_contre_le_harcelement, p. 27",
-    "reglement_pedagogique_26_27, p. 10"
+    "guide_de_securisation_des_parcours, p. 5",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 53",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 51"
    ],
    "juste": false
   },
@@ -214,9 +214,15 @@
     }
    ],
    "reponse": "Environ 300 € par an.",
-   "obtenue": "Je ne trouve pas cette information dans les documents.",
-   "pages": [],
-   "juste": false
+   "obtenue": "Il faut prévoir environ 300 € par an pour l’achat de supports ou de livres et le passage de tests ou certifications (ex. TOSA/TOEIC) [1].",
+   "pages": [
+    "reglement_pedagogique_26_27, p. 5",
+    "guide_de_la_mobilite, p. 14",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 42",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 40",
+    "solutions_de_financement, p. 12"
+   ],
+   "juste": true
   },
   {
    "question": "Combien rapporte le rôle de délégué en points OPEN ?",
@@ -231,7 +237,7 @@
     }
    ],
    "reponse": "3 points par trimestre.",
-   "obtenue": "Le rôle de délégué rapporte **3 points OPEN par trimestre**【1†L1-L4】【2†L1-L4】.",
+   "obtenue": "Le rôle de délégué rapporte **3 points OPEN par trimestre** [1][2]. Ces points sont attribués chaque trimestre tant que l’apprenant exerce ses fonctions de délégué. Aucun autre montant de points n’est indiqué dans les documents fournis.",
    "pages": [
     "ppt_de_pre_rentree_5_si_2026_2027, p. 33",
     "ppt_de_pre_rentree_5iabd_26_27, p. 31",
@@ -254,15 +260,15 @@
     }
    ],
    "reponse": "Quantique, brevets, jumeau numérique, IA en santé, souveraineté numérique.",
-   "obtenue": "Les cours électifs proposés sont :\n\n- Initiation à l’informatique quantique  \n- Innovation et droit des brevets  \n- Jumeau numérique  \n- IA en santé et diagnostic  \n- Souveraineté numérique  \n\n[1] ; [2]",
+   "obtenue": "Les cours électifs proposés sont :  \n\n- Initiation à l’informatique quantique [2][3][5]  \n- Innovation et droit des brevets [2][3][5]  \n- Jumeau numérique [2][3][5]  \n- IA en santé et diagnostic (Intelligence artificielle en santé et diagnostic) [2][3][5]  \n- Souveraineté numérique [2][3]  \n- Identité numérique, cybersécurité et Zero Trust (uniquement indiqué dans le planning 5A) [5]",
    "pages": [
-    "ppt_de_pre_rentree_5iabd_26_27, p. 18",
+    "calendrier_synoptique_2026_2027, p. 1",
     "ppt_de_pre_rentree_5_si_2026_2027, p. 19",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 18",
     "reglement_interieur_26_27, p. 4",
-    "guide_contre_le_harcelement, p. 44",
-    "guide_contre_le_harcelement, p. 45"
+    "listing_matieres_5a_dev_t1_filieres_al_iabd_imoc_iw_mcsi_rvjv, p. 1"
    ],
-   "juste": true
+   "juste": false
   },
   {
    "question": "À quoi sert Klaro ?",
@@ -297,12 +303,12 @@
     }
    ],
    "reponse": "À trouver des aides financières.",
-   "obtenue": "Klaro est un service gratuit proposé par Skol ae qui permet aux étudiants d’identifier les aides auxquelles ils ont droit, de réduire leurs dépenses et de se faire accompagner par des conseillers afin d’améliorer leur pouvoir d’achat tout au long de leurs études【1†L1-L4】【1†L9-L13】.",
+   "obtenue": "Klaro est un service gratuit proposé par Skolæ qui permet aux apprenants d’identifier les aides financières (logement, transport, alimentation, santé, mobilité…) afin d’améliorer leur pouvoir d’achat pendant leurs études, de réduire leurs dépenses grâce à des bons plans et comparateurs, et de bénéficier d’un accompagnement gratuit par des conseillers disponibles par chat ou téléphone [2] [2].",
    "pages": [
-    "solutions_de_financement, p. 11",
+    "solutions_de_financement, p. 10",
     "ppt_de_pre_rentree_5_si_2026_2027, p. 41",
     "ppt_de_pre_rentree_5iabd_26_27, p. 39",
-    "solutions_de_financement, p. 10",
+    "solutions_de_financement, p. 11",
     "solutions_de_financement, p. 20"
    ],
    "juste": true
@@ -320,13 +326,13 @@
     }
    ],
    "reponse": "En participant à au moins 2 actions par trimestre.",
-   "obtenue": "Pour devenir ambassadeur de l’ESGI, il suffit de :\n\n1. **Rejoindre le programme « Ambassadeurs »** et participer aux actions de promotion de l’école (salons, journées portes ouvertes, interventions en lycée, concours, etc.) ;  \n2. **Effectuer au moins deux actions** chaque trimestre parmi celles‑ci :\n   - 1 journée de salon (physique ou virtuel) + 1 journée portes ouvertes,  \n   - ou 2 soirées portes ouvertes,  \n   - ou 2 interventions dans un lycée,  \n   - ou 2 concours organisés par l’école 【1†L1-L9】【2†L1-L9】.",
+   "obtenue": "Pour devenir ambassadeur, il faut s’inscrire au programme « Ambassadeurs » et participer à au moins deux actions de promotion chaque trimestre (salon, journée portes ouvertes, soirées, interventions lycée ou concours) [1].  \nCes actions vous rapportent des points Open [1].  \nEn étant ambassadeur sur les trois trimestres et en obtenant la note maximale de 20/20 chaque trimestre, vous bénéficiez d’un passage au TOEIC ou à l’ICDL remboursé ou payé par l’école [1].  \nLe programme est ouvert à tous les apprenants souhaitant s’impliquer dans la vie de l’école [1].  \nIl suffit donc de rejoindre le programme et de respecter le quota d’actions trimestrielles pour être reconnu comme ambassadeur [1].",
    "pages": [
     "ppt_de_pre_rentree_5_si_2026_2027, p. 44",
     "ppt_de_pre_rentree_5iabd_26_27, p. 42",
     "ppt_de_pre_rentree_5_si_2026_2027, p. 45",
     "ppt_de_pre_rentree_5iabd_26_27, p. 43",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 7"
+    "luttons_contre_les_addictions, p. 6"
    ],
    "juste": true
   },
@@ -343,13 +349,13 @@
     }
    ],
    "reponse": "Oui, en 3e et 5e année.",
-   "obtenue": "Oui, les étudiants de 3ᵉ et 5ᵉ année peuvent partir un semestre ou une année à l’étranger grâce aux accords de partenariats avec des universités étrangères [1].",
+   "obtenue": "Oui, les étudiants de 3ᵉ et de 5ᵉ année peuvent partir étudier à l’étranger pour un semestre ou une année grâce aux accords de partenariat avec des universités étrangères [1][2].  \nCette possibilité s’inscrit dans le cadre des programmes d’échanges de l’ESGI [1][2].  \nIl faut donc être en 3ᵉ ou 5ᵉ année pour en bénéficier [1][2].  \nPour plus de détails et les démarches à suivre, contactez Aleksandra CZERSKA, Directrice des Relations Internationales [1][2].  \nSi vous êtes dans une autre promotion, la mobilité n’est pas mentionnée dans les passages fournis.",
    "pages": [
     "ppt_de_pre_rentree_5_si_2026_2027, p. 23",
     "ppt_de_pre_rentree_5iabd_26_27, p. 22",
     "guide_de_la_mobilite, p. 7",
-    "guide_de_la_mobilite, p. 5",
-    "guide_de_la_mobilite, p. 9"
+    "guide_de_la_mobilite, p. 8",
+    "guide_de_la_mobilite, p. 7"
    ],
    "juste": true
   },
@@ -366,13 +372,13 @@
     }
    ],
    "reponse": "Plus de 70.",
-   "obtenue": "Il y a plus de 70 associations étudiantes [5].",
+   "obtenue": "Il y a plus de 70 associations étudiantes à l’ESGI [3] [4].",
    "pages": [
     "ppt_de_pre_rentree_5_si_2026_2027, p. 38",
     "ppt_de_pre_rentree_5iabd_26_27, p. 36",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 8",
-    "ppt_de_pre_rentree_5_si_2026_2027, p. 8",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 41"
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 43",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 41",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 8"
    ],
    "juste": true
   },
@@ -385,15 +391,15 @@
     }
    ],
    "reponse": "Les samedis des semaines du 11 et du 18 octobre 2027.",
-   "obtenue": "Les rattrapages sont programmés à la fin du premier semestre et au début du second :  \n\n- du **23 au 30 août 2027** (semaines 34‑35) ;  \n- le **11 et le 18 octobre 2027** (semaines 41‑42, les samedis) ;  \n- puis de nouveau au **début de l’année suivante**, à partir du **3 janvier 2028** (semaine 1)【3】.",
+   "obtenue": "Les rattrapages sont programmés : du **23 août 2027** (semaine 34) ; du **30 août 2027** (semaine 35) ; le **13 septembre 2027** (semaine 37) ; puis les **samedis 11 octobre 2027** et **18 octobre 2027** [1].  \nCes dates correspondent aux lignes du calendrier où la mention « Rattrapages » apparaît pour la plupart des matières.  \nIl peut y avoir des rattrapages supplémentaires selon les besoins de chaque bloc de compétences, décidés par la Direction pédagogique.  \nPour connaître les matières concernées, il faut se référer aux colonnes du tableau du même calendrier.  \nEn cas de doute, il est recommandé de vérifier auprès du service pédagogique ou sur MyGES/MySkolae.",
    "pages": [
+    "calendrier_synoptique_2026_2027, p. 1",
     "reglement_pedagogique_26_27, p. 11",
     "reglement_pedagogique_26_27, p. 7",
-    "calendrier_synoptique_2026_2027, p. 1",
-    "reglement_pedagogique_26_27, p. 6",
-    "reglement_pedagogique_26_27, p. 7"
+    "reglement_pedagogique_26_27, p. 7",
+    "reglement_pedagogique_26_27, p. 11"
    ],
-   "juste": true
+   "juste": false
   },
   {
    "question": "Le TOEIC est valable combien d'années ?",
@@ -404,15 +410,9 @@
     }
    ],
    "reponse": "2 ans.",
-   "obtenue": "Le score du TOEIC ainsi que l’attestation officielle sont valides pendant **2 ans**【2】.",
-   "pages": [
-    "presentations_e_learning_5esgi_ro, p. 10",
-    "reglement_pedagogique_26_27, p. 12",
-    "presentations_e_learning_5esgi_ro, p. 7",
-    "presentations_e_learning_5esgi_ro, p. 8",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 25"
-   ],
-   "juste": true
+   "obtenue": "Je ne trouve pas cette information dans les documents.",
+   "pages": [],
+   "juste": false
   },
   {
    "question": "Quels documents pour le dossier de bourse ?",
@@ -423,15 +423,15 @@
     }
    ],
    "reponse": "Relevés de notes, avis d'imposition, lettre de motivation, CV.",
-   "obtenue": "Le dossier de bourse doit contenir : les relevés de notes, l’avis d’imposition N‑1, une lettre de motivation, un CV et, le cas échéant, les justificatifs sociaux [2].",
+   "obtenue": "Le dossier de bourse se compose du formulaire de candidature et du règlement officiel, disponibles en téléchargement sur le site skolae.fr/mission-et-impact [1] et répertoriés dans la liste des liens utiles [5].",
    "pages": [
     "solutions_de_financement, p. 8",
-    "solutions_de_financement, p. 9",
+    "solutions_de_financement, p. 2",
     "solutions_de_financement, p. 4",
-    "solutions_de_financement, p. 20",
-    "solutions_de_financement, p. 2"
+    "solutions_de_financement, p. 13",
+    "solutions_de_financement, p. 20"
    ],
-   "juste": true
+   "juste": false
   },
   {
    "question": "Quelle plateforme pour préparer le TOEIC en ligne ?",
@@ -446,13 +446,13 @@
     }
    ],
    "reponse": "Global Exam.",
-   "obtenue": "La plateforme « Global Exam » permet de préparer le TOEIC en ligne [1].",
+   "obtenue": "La plateforme proposée pour préparer le TOEIC en ligne est **Global Exam** [1].",
    "pages": [
     "presentations_e_learning_5esgi_ro, p. 7",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 53",
-    "ppt_de_pre_rentree_5_si_2026_2027, p. 55",
-    "presentations_e_learning_5esgi_ro, p. 8",
-    "process_logiciels, p. 1"
+    "presentations_e_learning_5esgi_ro, p. 6",
+    "tableau_des_epreuves_t1_5iabd_1_26_27, p. 1",
+    "presentations_e_learning_5esgi_ro, p. 10",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 23"
    ],
    "juste": true
   },
@@ -465,15 +465,15 @@
     }
    ],
    "reponse": "Le 7 janvier 2027, entre 14h et 17h.",
-   "obtenue": "La soutenance de l’« Architecture de projet Big Data » a lieu le 07 janvier 2027 [2].",
+   "obtenue": "La soutenance d’Architecture de projet Big Data se déroule le **7 janvier 2027** (de 14 h à 17 h) [2].  \nCette date correspond à la session du T1 prévue dans le calendrier des examens de la promotion 5IABD 2026‑2027 [2].  \nAucun autre créneau n’est indiqué dans les documents fournis ; il convient donc de se référer à ce jour‑heure.  \nEn cas de modification, il est recommandé de vérifier auprès de l’intervenant Pierre‑Alexandre MAHE ou du service scolarité.",
    "pages": [
     "ppt_de_pre_rentree_5iabd_26_27, p. 17",
     "tableau_des_epreuves_t1_5iabd_1_26_27, p. 1",
-    "fyc_presentation_consignes, p. 21",
     "repartition_etudiants_h_f, p. 1",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 17"
+    "fyc_presentation_consignes, p. 21",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 11"
    ],
-   "juste": false
+   "juste": true
   },
   {
    "question": "Quand était la pré-rentrée des 5IABD ?",
@@ -501,7 +501,7 @@
     }
    ],
    "reponse": "Non.",
-   "obtenue": "Non, il est interdit de fumer, y compris avec une cigarette électronique, dans les locaux de l’école【3】.",
+   "obtenue": "Non, il est interdit de fumer une cigarette électronique dans les locaux de l’école : l’article 1 du règlement intérieur précise que « il est rigoureusement interdit de fumer dans les locaux de l’école (cigarette ou cigarette électronique) » [3]. Cette interdiction s’applique à tous les espaces intérieurs du campus, y compris les salles de classe et les parties communes. Elle découle de la loi Evin (n° 91‑32 du 10 janvier 1991, renforcée en 2006) qui impose le non‑tabac dans les établissements recevant du public. Toute infraction peut entraîner des sanctions disciplinaires prévues par le règlement.",
    "pages": [
     "luttons_contre_les_addictions, p. 2",
     "luttons_contre_les_addictions, p. 2",
@@ -546,8 +546,14 @@
     }
    ],
    "reponse": "31 %.",
-   "obtenue": "Je ne trouve pas cette information dans les documents.",
-   "pages": [],
+   "obtenue": "40 % des apprenants en Intelligence artificielle et Big Data sont des femmes [1].  \nLe nombre exact de femmes n’est pas précisé dans les documents fournis.",
+   "pages": [
+    "repartition_etudiants_h_f, p. 1",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 17",
+    "tableau_des_epreuves_t1_5iabd_1_26_27, p. 1",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 22",
+    "ppt_de_pre_rentree_5iabd_26_27, p. 21"
+   ],
    "juste": false
   },
   {
@@ -559,12 +565,12 @@
     }
    ],
    "reponse": "La reconnaissance de la qualité de travailleur handicapé.",
-   "obtenue": "La RQTH (Reconnaissance de la Qualité de Travailleur Handicapé) est une décision administrative délivrée par la MDPH (Maison Départementale des Personnes Handicapées). Elle permet aux personnes en situation de handicap de bénéficier d’aides spécifiques et, par exemple, d’un tiers‑temps lors des évaluations [1].",
+   "obtenue": "La RQTH (Reconnaissance de la Qualité de Travailleur Handicapé) est une décision administrative délivrée par la MDPH (Maison Départementale des Personnes Handicapées) qui reconnaît la situation de handicap d’une personne et lui permet de bénéficier d’aides spécifiques, dont un tiers‑temps lors des évaluations [2].",
    "pages": [
-    "livret_d_accueil_psh, p. 4",
     "reglement_pedagogique_26_27, p. 4",
+    "livret_d_accueil_psh, p. 4",
     "aide_a_distance_en_sante, p. 1",
-    "allez_voter, p. 1",
+    "aide_a_distance_en_sante, p. 2",
     "aide_a_distance_en_sante, p. 2"
    ],
    "juste": true
@@ -578,13 +584,13 @@
     }
    ],
    "reponse": "Sur MyGES, rubrique Scolarité puis TOSA.",
-   "obtenue": "Pour vous inscrire au TOSA :\n\n1. Connectez‑vous à votre espace **MyGES**, puis allez dans la rubrique **« Scolarité » → « TOSA »** ; vous devez avoir lu et accepté les Conditions Générales d’Utilisation avant de pouvoir vous inscrire【1】.  \n2. **Achetez un ou plusieurs crédits** directement depuis votre compte MyGES ; chaque crédit correspond à un passage de test (10 €) et vous donne droit aux pré‑évaluations et à la certification【3】.  \n3. Vous recevrez ensuite un e‑mail d’activation précisant la date et l’heure de votre examen.  \n\nAinsi, l’inscription passe par MyGES (section Scolarité > TOSA) et l’achat de crédits en ligne.",
+   "obtenue": "Pour s’inscrire au TOSA, il faut se connecter à votre compte MyGES, accéder à la rubrique « Scolarité » puis « TOSA » et acheter le ou les crédits souhaités [1][5].  \n1️⃣ Acheter un ou plusieurs crédits via MyGES [5].  \n2️⃣ Recevoir un mail d’activation indiquant la date et l’heure de l’examen [5].  \n3️⃣ Se présenter 10 minutes avant l’heure prévue, muni d’une pièce d’identité, sur le site indiqué [5].  \nEn cas de problème d’accès à la boîte mail MyGES, contacter le support MyGES via le lien fourni [5].",
    "pages": [
     "charte_tosa, p. 1",
     "charte_tosa, p. 2",
-    "charte_tosa, p. 2",
-    "site_esgi_admissions, p. 1",
-    "charte_tosa, p. 4"
+    "charte_tosa, p. 4",
+    "allez_voter, p. 1",
+    "charte_tosa, p. 2"
    ],
    "juste": true
   },
@@ -597,13 +603,13 @@
     }
    ],
    "reponse": "Candidature, dossier, test, inscription.",
-   "obtenue": "Les étapes pour entrer à l’ESGI sont :\n\n1. **Candidature en ligne** (avec le choix d’une date de test) ;  \n2. **Étude du dossier** déposé dans l’Espace Candidat (lettre de motivation, parcours, notes, diplômes, lettres de soutien) ;  \n3. **Test d’admission** (écrit de deux heures : français, anglais, culture générale, logique et technique à partir de la 2ᵉ année, suivi d’un entretien de motivation) ;  \n4. **Dossier d’inscription** après validation par la direction pédagogique .  \n\n[1]",
+   "obtenue": "Les étapes pour entrer à l’ESGI sont :  \n1️⃣ Soumettre une candidature en ligne en choisissant une date de test ; les inscriptions ouvrent en octobre pour la rentrée suivante et se clôturent lorsqu’il n’y a plus de places [1].  \n2️⃣ Faire étudier le dossier déposé dans l’Espace Candidat (lettre de motivation, parcours, notes des deux dernières années, diplômes, éventuelles lettres de soutien) [1].  \n3️⃣ Passer le test d’admission : deux heures d’écrit (français, anglais, culture générale, logique, technique à partir de la 2ᵉ année) puis un entretien de motivation, avec réponse sous 10 jours et arrivée 15 minutes en avance [1].  \n4️⃣ Finaliser le dossier d’inscription après validation par la direction pédagogique [1].  \n⚠️ Certaines formations passent également par Parcoursup, et les candidats en situation de handicap peuvent contacter polehandicap@reseau-ges.fr [1].",
    "pages": [
     "site_esgi_admissions, p. 1",
     "prevention_et_signalement_harcelement_bizutage, p. 4",
-    "prevention_et_signalement_harcelement_bizutage, p. 5",
-    "prevention_et_signalement_harcelement_bizutage, p. 5",
-    "presentations_e_learning_5esgi_ro, p. 7"
+    "presentations_e_learning_5esgi_ro, p. 7",
+    "guide_contre_le_harcelement, p. 4",
+    "prevention_et_signalement_harcelement_bizutage, p. 5"
    ],
    "juste": true
   },
@@ -624,13 +630,13 @@
     }
    ],
    "reponse": "Oui, de 1 à 4 mois.",
-   "obtenue": "Oui, le stage est obligatoire dans le parcours Bachelor en formation initiale : le cursus initial prévoit « un stage obligatoire de 1 à 4 mois »【2】.",
+   "obtenue": "Oui, le stage est obligatoire dans le Bachelor en mode initial ; il doit être réalisé pendant 1 à 4 mois [1].  \nPour valider ce stage, l’apprenant doit accomplir une durée minimale (par ex. 60 jours la 1ᵉ et 2ᵉ année, 90 jours la 3ᵉ année) et obtenir une moyenne entreprise d’au moins 10/20 [2].  \nLe stage fait partie des conditions de validation de l’année scolaire [3].  \nEn cas de rupture non justifiée, la direction peut refuser la validation du stage [5].",
    "pages": [
-    "reglement_pedagogique_26_27, p. 6",
     "site_esgi_bachelor, p. 1",
-    "ppt_de_pre_rentree_5_si_2026_2027, p. 10",
     "reglement_pedagogique_26_27, p. 6",
-    "ppt_de_pre_rentree_5iabd_26_27, p. 10"
+    "reglement_pedagogique_26_27, p. 6",
+    "ppt_de_pre_rentree_5_si_2026_2027, p. 10",
+    "reglement_pedagogique_26_27, p. 14"
    ],
    "juste": true
   }
