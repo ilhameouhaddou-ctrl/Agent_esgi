@@ -19,7 +19,10 @@ EXPERIENCE = Experience(
     titre="Glossaire",
     question="Le glossaire des mots d'étudiants est-il utile ?",
     variantes=VARIANTES,
-    exemples=[],
+    exemples=[
+        "Au bout de combien d'absences je peux être viré ?",
+        "Quelles conditions pour avoir la bourse au mérite ?",
+    ],
 )
 
 

@@ -20,7 +20,10 @@ EXPERIENCE = Experience(
     titre="Découpage des documents",
     question="Faut-il couper par page ou en blocs fixes, et à quelle taille ?",
     variantes=VARIANTES,
-    exemples=[],
+    exemples=[
+        "Comment est calculée la moyenne d'une matière ?",
+        "Je peux sortir d'un examen au bout de combien de temps ?",
+    ],
 )
 
 if __name__ == "__main__":

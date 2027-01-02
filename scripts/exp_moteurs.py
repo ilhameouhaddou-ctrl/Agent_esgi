@@ -18,7 +18,10 @@ EXPERIENCE = Experience(
     titre="Moteur de recherche",
     question="TF-IDF suffit-il, ou faut-il BM25 ?",
     variantes=VARIANTES,
-    exemples=[],
+    exemples=[
+        "Est-ce que je peux partir étudier à l'étranger ?",
+        "Qui est le directeur de la filière IA et Big Data ?",
+    ],
 )
 
 if __name__ == "__main__":

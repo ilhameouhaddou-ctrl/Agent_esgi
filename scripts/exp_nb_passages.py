@@ -18,7 +18,10 @@ EXPERIENCE = Experience(
     titre="Nombre de passages",
     question="Combien de passages faut-il envoyer au LLM ?",
     variantes=VARIANTES,
-    exemples=[],
+    exemples=[
+        "Je peux sortir d'un examen au bout de combien de temps ?",
+        "Quels documents pour le dossier de bourse ?",
+    ],
 )
 
 if __name__ == "__main__":

@@ -17,7 +17,10 @@ EXPERIENCE = Experience(
     titre="Embeddings",
     question="Les embeddings E5 font-ils mieux que BM25 ?",
     variantes=VARIANTES,
-    exemples=[],
+    exemples=[
+        "Au bout de combien d'absences je peux être viré ?",
+        "Est-ce que je peux partir étudier à l'étranger ?",
+    ],
 )
 
 if __name__ == "__main__":

@@ -12,9 +12,11 @@ from openai import RateLimitError
 
 RACINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(RACINE / "src"))
+load_dotenv(RACINE / ".env")
 
-from agent_esgi.agent import Agent  # noqa: E402
-from agent_esgi.llm import llm_depuis_env  # noqa: E402
+import app_experiences  # noqa: E402
+
+from agent_esgi.reglages import Reglages  # noqa: E402
 
 RETOURS = RACINE / "data/retours.jsonl"
 EXEMPLES = {
@@ -27,25 +29,48 @@ EXEMPLES = {
 config.features.spontaneous_file_upload.enabled = False
 
 # Construit une seule fois, au démarrage du serveur, et partagé entre les conversations.
-load_dotenv(RACINE / ".env")
-AGENT = Agent.depuis_dossier(RACINE / "data/docs", llm_depuis_env())
+AGENT = app_experiences.creer_agent(Reglages())
 
 
-@cl.set_starters
-async def exemples():
-    return [cl.Starter(label=titre, message=question) for titre, question in EXEMPLES.items()]
+@cl.set_chat_profiles
+async def profils():
+    exemples = [cl.Starter(label=titre, message=texte) for titre, texte in EXEMPLES.items()]
+    return [
+        cl.ChatProfile(
+            name="Assistant",
+            markdown_description="Pose une question sur l'école.",
+            starters=exemples,
+            default=True,
+        ),
+        cl.ChatProfile(
+            name="Expériences",
+            markdown_description="Compare la version finale à d'autres réglages.",
+        ),
+    ]
+
+
+def mode_experiences() -> bool:
+    return cl.user_session.get("chat_profile") == "Expériences"
 
 
 @cl.on_chat_start
 async def demarrer():
     cl.user_session.set("historique", [])
+    if mode_experiences():
+        await app_experiences.proposer_experiences()
 
 
 @cl.on_message
-async def repondre(message: cl.Message):
-    question = message.content
-    historique = cl.user_session.get("historique")
+async def recevoir(message: cl.Message):
     await cl.ElementSidebar.set_elements([])  # ferme les sources de la question précédente
+    if mode_experiences():
+        await app_experiences.comparer(message.content)
+    else:
+        await repondre(message.content)
+
+
+async def repondre(question: str):
+    historique = cl.user_session.get("historique")
     try:
         # L'agent est synchrone : un fil séparé évite de bloquer les autres étudiants.
         async with cl.Step(name="Recherche dans les documents", type="run"):
@@ -57,24 +82,28 @@ async def repondre(message: cl.Message):
         await cl.Message(f"Le LLM n'a pas répondu ({type(erreur).__name__}). Réessaie.").send()
         return
 
-    # Chainlit transforme en lien le nom d'un élément écrit dans le message.
-    sources = [
-        cl.Text(name=f"{i} · {r.chunk.reference}", content=r.chunk.texte, display="side")
-        for i, r in enumerate(reponse.sources, 1)
-    ]
+    await envoyer_reponse(question, reponse)
+    historique.append({"role": "user", "content": question})
+    historique.append({"role": "assistant", "content": reponse.texte})
+
+
+async def envoyer_reponse(question: str, reponse):
     contenu = reponse.texte
-    if sources:
-        contenu += "\n\n**Sources**\n" + "\n".join(f"- {s.name}" for s in sources)
+    sources = []
+    if reponse.sources:
+        contenu += "\n\n**Sources**\n"
+    for numero, chunk in enumerate(reponse.sources, start=1):
+        # Chainlit transforme en lien le nom d'un élément écrit dans le message.
+        nom = f"{numero} · {chunk.reference}"
+        contenu += f"- {nom}\n"
+        sources.append(cl.Text(name=nom, content=chunk.texte, display="side"))
+
     signaler = cl.Action(
         name="signaler",
         label="Signaler un problème",
         payload={"question": question, "reponse": reponse.texte},
     )
     await cl.Message(contenu, elements=sources, actions=[signaler]).send()
-    historique += [
-        {"role": "user", "content": question},
-        {"role": "assistant", "content": reponse.texte},
-    ]
 
 
 @cl.action_callback("signaler")

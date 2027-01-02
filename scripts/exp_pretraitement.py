@@ -18,7 +18,10 @@ EXPERIENCE = Experience(
     titre="Préparation du texte",
     question="Chaque étape de préparation des mots est-elle utile ?",
     variantes=VARIANTES,
-    exemples=[],
+    exemples=[
+        "Quelle est la date limite de rendu du FYC ?",
+        "Je peux prêter ma carte étudiante ?",
+    ],
 )
 
 if __name__ == "__main__":

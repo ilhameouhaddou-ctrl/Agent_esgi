@@ -18,7 +18,10 @@ EXPERIENCE = Experience(
     titre="Réglages de BM25",
     question="Faut-il changer `k1` (répétitions) et `b` (longueur des passages) ?",
     variantes=VARIANTES,
-    exemples=[],
+    exemples=[
+        "Quelle est la date limite de rendu du FYC ?",
+        "Peut-on porter une casquette en cours ?",
+    ],
 )
 
 if __name__ == "__main__":
