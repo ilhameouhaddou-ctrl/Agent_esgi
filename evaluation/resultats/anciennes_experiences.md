@@ -1,6 +1,8 @@
-# Résultats des expériences
+# Expériences de la V2 (trace des essais abandonnés)
 
-Produit par `scripts/experiences.py`.
+Mesurées sur la V2 : BM25 + LSA fusionnés par rangs (RRF), avec glossaire et retrait des animations.
+Le code de LSA, de RRF et du retrait des animations a été supprimé ensuite : il reste dans l'historique git.
+Les expériences de la version finale sont dans les fichiers `exp_*.md`.
 
 ## Découpage, moteur V2
 
